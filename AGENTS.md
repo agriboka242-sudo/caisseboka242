@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## AFRICAPOS architecture
+- Roles live in public.user_roles (app_role: super_admin, merchant), checked with has_role(); why: avoid privilege escalation.
+- Signup trigger handle_new_user creates profile, shop (trial 14 days, XOF, Africa/Abidjan, CI) and merchant role; why: every account gets a usable shop without client writes.
+- Billing fields on shops (subscription_status, trial_ends_at, owner_id) are blocked for owners by trigger protect_shop_billing; why: merchants must not extend their own trial.
+- Protected pages live under src/routes/_authenticated/ (app/ = merchant, admin/ = super admin gated in beforeLoad); why: single client-side gate, SSR off for session pages.
+- Account context (roles, profile, shop) is one query, accountQueryOptions in src/lib/account.ts, key ["account"]; why: layouts and guards share one cache entry.
+- UI copy is French; schema changes are shown to the user as SQL migrations; why: user requirement.

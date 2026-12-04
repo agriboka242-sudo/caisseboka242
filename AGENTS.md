@@ -39,3 +39,7 @@ use the editor.
 - Merchant layout checks role and shop existence; onboarding lives outside that layout under the shared authentication gate; why: missing-shop users can configure without redirect loops.
 - Root owns the sole auth event listener, including recovery-session marking; recovery page validates the user and never accepts an ordinary session as recovery; why: avoid competing listeners and accidental password changes.
 - Authenticated shop creation uses a server-function wrapper with RLS-scoped context, calling the narrowly privileged RPC; why: the caller cannot supply owner, billing fields, or roles.
+- Payment approval/rejection goes only through the SECURITY DEFINER RPC review_payment (super_admin check, row lock, shop activation, audit row in one transaction); merchants can only insert pending payments; why: no client can change subscription state.
+- protect_shop_billing also blocks plan_id and current_period_end for the authenticated role; why: same billing protection as trial fields.
+- Payment proofs live in private bucket payment-proofs under <shop_id>/ and are opened by short signed URLs; why: proofs are private.
+- Expired status is derived client-side by effectiveStatus() in src/lib/admin.ts (ended trial or period); why: no scheduled job needed.

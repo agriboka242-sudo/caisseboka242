@@ -22,6 +22,13 @@
       "when": 1796352874558,
       "tag": "0002_restrict_role_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796355451177,
+      "tag": "0003_super_admin_billing",
+      "breakpoints": true
     }
   ]
 }

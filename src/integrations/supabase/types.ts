@@ -14,6 +14,157 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          details: NonNullable<Json>
+          entity_id: string | null
+          entity_type: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          entity_id?: string | null
+          entity_type: string
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          entity_id?: string | null
+          entity_type?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount_xof: number
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          method: Database["public"]["Enums"]["payment_method"]
+          plan_id: string
+          proof_path: string | null
+          reference: string
+          shop_id: string
+          status: Database["public"]["Enums"]["payment_status"]
+          submitted_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_xof: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          method: Database["public"]["Enums"]["payment_method"]
+          plan_id: string
+          proof_path?: string | null
+          reference: string
+          shop_id: string
+          status?: Database["public"]["Enums"]["payment_status"]
+          submitted_by?: string
+        }
+        Update: {
+          amount_xof?: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          method?: Database["public"]["Enums"]["payment_method"]
+          plan_id?: string
+          proof_path?: string | null
+          reference?: string
+          shop_id?: string
+          status?: Database["public"]["Enums"]["payment_status"]
+          submitted_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plans: {
+        Row: {
+          created_at: string
+          duration_days: number
+          id: string
+          is_active: boolean
+          name: string
+          price_xof: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          duration_days?: number
+          id?: string
+          is_active?: boolean
+          name: string
+          price_xof: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          duration_days?: number
+          id?: string
+          is_active?: boolean
+          name?: string
+          price_xof?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      platform_settings: {
+        Row: {
+          id: boolean
+          payment_instructions: string | null
+          support_email: string | null
+          support_phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          payment_instructions?: string | null
+          support_email?: string | null
+          support_phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          payment_instructions?: string | null
+          support_email?: string | null
+          support_phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -44,9 +195,11 @@ export type Database = {
           country_code: string
           created_at: string
           currency: string
+          current_period_end: string | null
           id: string
           name: string
           owner_id: string
+          plan_id: string | null
           subscription_status: Database["public"]["Enums"]["subscription_status"]
           timezone: string
           trial_ends_at: string
@@ -57,9 +210,11 @@ export type Database = {
           country_code?: string
           created_at?: string
           currency?: string
+          current_period_end?: string | null
           id?: string
           name: string
           owner_id: string
+          plan_id?: string | null
           subscription_status?: Database["public"]["Enums"]["subscription_status"]
           timezone?: string
           trial_ends_at?: string
@@ -69,9 +224,11 @@ export type Database = {
           country_code?: string
           created_at?: string
           currency?: string
+          current_period_end?: string | null
           id?: string
           name?: string
           owner_id?: string
+          plan_id?: string | null
           subscription_status?: Database["public"]["Enums"]["subscription_status"]
           timezone?: string
           trial_ends_at?: string
@@ -83,6 +240,13 @@ export type Database = {
             columns: ["owner_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shops_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
             referencedColumns: ["id"]
           },
         ]
@@ -125,9 +289,21 @@ export type Database = {
         }
         Returns: boolean
       }
+      review_payment: {
+        Args: { approve: boolean; note?: string; payment_id: string }
+        Returns: Database["public"]["Enums"]["payment_status"]
+      }
     }
     Enums: {
       app_role: "super_admin" | "merchant"
+      payment_method:
+        | "orange_money"
+        | "mtn_momo"
+        | "moov_money"
+        | "wave"
+        | "virement"
+        | "especes"
+      payment_status: "pending" | "approved" | "rejected"
       subscription_status:
         | "trialing"
         | "active"
@@ -262,6 +438,15 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["super_admin", "merchant"],
+      payment_method: [
+        "orange_money",
+        "mtn_momo",
+        "moov_money",
+        "wave",
+        "virement",
+        "especes",
+      ],
+      payment_status: ["pending", "approved", "rejected"],
       subscription_status: [
         "trialing",
         "active",

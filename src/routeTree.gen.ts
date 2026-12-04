@@ -21,7 +21,15 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppRouteRouteImport } from './routes/_authenticated/app/route'
 import { Route as AuthenticatedConfigurationRouteImport } from './routes/_authenticated/configuration'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminAbonnementsRouteImport } from './routes/_authenticated/admin/abonnements'
+import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin/audit'
 import { Route as AuthenticatedAdminBoutiquesRouteImport } from './routes/_authenticated/admin/boutiques'
+import { Route as AuthenticatedAdminCommercantsRouteImport } from './routes/_authenticated/admin/commercants'
+import { Route as AuthenticatedAdminForfaitsRouteImport } from './routes/_authenticated/admin/forfaits'
+import { Route as AuthenticatedAdminHistoriqueRouteImport } from './routes/_authenticated/admin/historique'
+import { Route as AuthenticatedAdminPaiementsRouteImport } from './routes/_authenticated/admin/paiements'
+import { Route as AuthenticatedAdminParametresRouteImport } from './routes/_authenticated/admin/parametres'
+import { Route as AuthenticatedAdminStatistiquesRouteImport } from './routes/_authenticated/admin/statistiques'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
 
@@ -85,10 +93,57 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminAbonnementsRoute =
+  AuthenticatedAdminAbonnementsRouteImport.update({
+    id: '/abonnements',
+    path: '/abonnements',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 const AuthenticatedAdminBoutiquesRoute =
   AuthenticatedAdminBoutiquesRouteImport.update({
     id: '/boutiques',
     path: '/boutiques',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminCommercantsRoute =
+  AuthenticatedAdminCommercantsRouteImport.update({
+    id: '/commercants',
+    path: '/commercants',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminForfaitsRoute =
+  AuthenticatedAdminForfaitsRouteImport.update({
+    id: '/forfaits',
+    path: '/forfaits',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminHistoriqueRoute =
+  AuthenticatedAdminHistoriqueRouteImport.update({
+    id: '/historique',
+    path: '/historique',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminPaiementsRoute =
+  AuthenticatedAdminPaiementsRouteImport.update({
+    id: '/paiements',
+    path: '/paiements',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminParametresRoute =
+  AuthenticatedAdminParametresRouteImport.update({
+    id: '/parametres',
+    path: '/parametres',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminStatistiquesRoute =
+  AuthenticatedAdminStatistiquesRouteImport.update({
+    id: '/statistiques',
+    path: '/statistiques',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
@@ -114,7 +169,15 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/app': typeof AuthenticatedAppRouteRouteWithChildren
   '/configuration': typeof AuthenticatedConfigurationRoute
+  '/admin/abonnements': typeof AuthenticatedAdminAbonnementsRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/boutiques': typeof AuthenticatedAdminBoutiquesRoute
+  '/admin/commercants': typeof AuthenticatedAdminCommercantsRoute
+  '/admin/forfaits': typeof AuthenticatedAdminForfaitsRoute
+  '/admin/historique': typeof AuthenticatedAdminHistoriqueRoute
+  '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
+  '/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -128,7 +191,15 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/tarifs': typeof TarifsRoute
   '/configuration': typeof AuthenticatedConfigurationRoute
+  '/admin/abonnements': typeof AuthenticatedAdminAbonnementsRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/boutiques': typeof AuthenticatedAdminBoutiquesRoute
+  '/admin/commercants': typeof AuthenticatedAdminCommercantsRoute
+  '/admin/forfaits': typeof AuthenticatedAdminForfaitsRoute
+  '/admin/historique': typeof AuthenticatedAdminHistoriqueRoute
+  '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
+  '/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -146,7 +217,15 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/app': typeof AuthenticatedAppRouteRouteWithChildren
   '/_authenticated/configuration': typeof AuthenticatedConfigurationRoute
+  '/_authenticated/admin/abonnements': typeof AuthenticatedAdminAbonnementsRoute
+  '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/boutiques': typeof AuthenticatedAdminBoutiquesRoute
+  '/_authenticated/admin/commercants': typeof AuthenticatedAdminCommercantsRoute
+  '/_authenticated/admin/forfaits': typeof AuthenticatedAdminForfaitsRoute
+  '/_authenticated/admin/historique': typeof AuthenticatedAdminHistoriqueRoute
+  '/_authenticated/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
+  '/_authenticated/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/_authenticated/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -164,7 +243,15 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/configuration'
+    | '/admin/abonnements'
+    | '/admin/audit'
     | '/admin/boutiques'
+    | '/admin/commercants'
+    | '/admin/forfaits'
+    | '/admin/historique'
+    | '/admin/paiements'
+    | '/admin/parametres'
+    | '/admin/statistiques'
     | '/app/parametres'
     | '/admin/'
     | '/app/'
@@ -178,7 +265,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/tarifs'
     | '/configuration'
+    | '/admin/abonnements'
+    | '/admin/audit'
     | '/admin/boutiques'
+    | '/admin/commercants'
+    | '/admin/forfaits'
+    | '/admin/historique'
+    | '/admin/paiements'
+    | '/admin/parametres'
+    | '/admin/statistiques'
     | '/app/parametres'
     | '/admin'
     | '/app'
@@ -195,7 +290,15 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/app'
     | '/_authenticated/configuration'
+    | '/_authenticated/admin/abonnements'
+    | '/_authenticated/admin/audit'
     | '/_authenticated/admin/boutiques'
+    | '/_authenticated/admin/commercants'
+    | '/_authenticated/admin/forfaits'
+    | '/_authenticated/admin/historique'
+    | '/_authenticated/admin/paiements'
+    | '/_authenticated/admin/parametres'
+    | '/_authenticated/admin/statistiques'
     | '/_authenticated/app/parametres'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
@@ -298,11 +401,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/abonnements': {
+      id: '/_authenticated/admin/abonnements'
+      path: '/abonnements'
+      fullPath: '/admin/abonnements'
+      preLoaderRoute: typeof AuthenticatedAdminAbonnementsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/audit': {
+      id: '/_authenticated/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AuthenticatedAdminAuditRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/boutiques': {
       id: '/_authenticated/admin/boutiques'
       path: '/boutiques'
       fullPath: '/admin/boutiques'
       preLoaderRoute: typeof AuthenticatedAdminBoutiquesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/commercants': {
+      id: '/_authenticated/admin/commercants'
+      path: '/commercants'
+      fullPath: '/admin/commercants'
+      preLoaderRoute: typeof AuthenticatedAdminCommercantsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/forfaits': {
+      id: '/_authenticated/admin/forfaits'
+      path: '/forfaits'
+      fullPath: '/admin/forfaits'
+      preLoaderRoute: typeof AuthenticatedAdminForfaitsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/historique': {
+      id: '/_authenticated/admin/historique'
+      path: '/historique'
+      fullPath: '/admin/historique'
+      preLoaderRoute: typeof AuthenticatedAdminHistoriqueRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/paiements': {
+      id: '/_authenticated/admin/paiements'
+      path: '/paiements'
+      fullPath: '/admin/paiements'
+      preLoaderRoute: typeof AuthenticatedAdminPaiementsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/parametres': {
+      id: '/_authenticated/admin/parametres'
+      path: '/parametres'
+      fullPath: '/admin/parametres'
+      preLoaderRoute: typeof AuthenticatedAdminParametresRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/statistiques': {
+      id: '/_authenticated/admin/statistiques'
+      path: '/statistiques'
+      fullPath: '/admin/statistiques'
+      preLoaderRoute: typeof AuthenticatedAdminStatistiquesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/app/': {
@@ -323,13 +482,29 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminAbonnementsRoute: typeof AuthenticatedAdminAbonnementsRoute
+  AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
   AuthenticatedAdminBoutiquesRoute: typeof AuthenticatedAdminBoutiquesRoute
+  AuthenticatedAdminCommercantsRoute: typeof AuthenticatedAdminCommercantsRoute
+  AuthenticatedAdminForfaitsRoute: typeof AuthenticatedAdminForfaitsRoute
+  AuthenticatedAdminHistoriqueRoute: typeof AuthenticatedAdminHistoriqueRoute
+  AuthenticatedAdminPaiementsRoute: typeof AuthenticatedAdminPaiementsRoute
+  AuthenticatedAdminParametresRoute: typeof AuthenticatedAdminParametresRoute
+  AuthenticatedAdminStatistiquesRoute: typeof AuthenticatedAdminStatistiquesRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminAbonnementsRoute: AuthenticatedAdminAbonnementsRoute,
+    AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
     AuthenticatedAdminBoutiquesRoute: AuthenticatedAdminBoutiquesRoute,
+    AuthenticatedAdminCommercantsRoute: AuthenticatedAdminCommercantsRoute,
+    AuthenticatedAdminForfaitsRoute: AuthenticatedAdminForfaitsRoute,
+    AuthenticatedAdminHistoriqueRoute: AuthenticatedAdminHistoriqueRoute,
+    AuthenticatedAdminPaiementsRoute: AuthenticatedAdminPaiementsRoute,
+    AuthenticatedAdminParametresRoute: AuthenticatedAdminParametresRoute,
+    AuthenticatedAdminStatistiquesRoute: AuthenticatedAdminStatistiquesRoute,
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   }
 

@@ -29,6 +29,13 @@
       "when": 1796355451177,
       "tag": "0003_super_admin_billing",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796355797841,
+      "tag": "0004_products_stock",
+      "breakpoints": true
     }
   ]
 }

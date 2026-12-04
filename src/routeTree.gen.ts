@@ -31,6 +31,7 @@ import { Route as AuthenticatedAdminPaiementsRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminParametresRouteImport } from './routes/_authenticated/admin/parametres'
 import { Route as AuthenticatedAdminStatistiquesRouteImport } from './routes/_authenticated/admin/statistiques'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
+import { Route as AuthenticatedAppCategoriesRouteImport } from './routes/_authenticated/app/categories'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
 
 const IndexRoute = IndexRouteImport.update({
@@ -151,6 +152,12 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppCategoriesRoute =
+  AuthenticatedAppCategoriesRouteImport.update({
+    id: '/categories',
+    path: '/categories',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppParametresRoute =
   AuthenticatedAppParametresRouteImport.update({
     id: '/parametres',
@@ -178,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
   '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
+  '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -200,6 +208,7 @@ export interface FileRoutesByTo {
   '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
   '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
+  '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -226,6 +235,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/_authenticated/admin/parametres': typeof AuthenticatedAdminParametresRoute
   '/_authenticated/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
+  '/_authenticated/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/admin/paiements'
     | '/admin/parametres'
     | '/admin/statistiques'
+    | '/app/categories'
     | '/app/parametres'
     | '/admin/'
     | '/app/'
@@ -274,6 +285,7 @@ export interface FileRouteTypes {
     | '/admin/paiements'
     | '/admin/parametres'
     | '/admin/statistiques'
+    | '/app/categories'
     | '/app/parametres'
     | '/admin'
     | '/app'
@@ -299,6 +311,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/paiements'
     | '/_authenticated/admin/parametres'
     | '/_authenticated/admin/statistiques'
+    | '/_authenticated/app/categories'
     | '/_authenticated/app/parametres'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
@@ -471,6 +484,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/categories': {
+      id: '/_authenticated/app/categories'
+      path: '/categories'
+      fullPath: '/app/categories'
+      preLoaderRoute: typeof AuthenticatedAppCategoriesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/app/parametres': {
       id: '/_authenticated/app/parametres'
       path: '/parametres'
@@ -514,11 +534,13 @@ const AuthenticatedAdminRouteRouteWithChildren =
   )
 
 interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppCategoriesRoute: typeof AuthenticatedAppCategoriesRoute
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
 }
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppCategoriesRoute: AuthenticatedAppCategoriesRoute,
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
 }

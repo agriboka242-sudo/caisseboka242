@@ -45,6 +45,36 @@ export type Database = {
         }
         Relationships: []
       }
+      categories: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          shop_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          shop_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          shop_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount_xof: number
@@ -165,6 +195,76 @@ export type Database = {
         }
         Relationships: []
       }
+      products: {
+        Row: {
+          alert_threshold: number
+          barcode: string | null
+          category_id: string | null
+          created_at: string
+          id: string
+          is_archived: boolean
+          name: string
+          photo_path: string | null
+          purchase_price_xof: number
+          quantity: number
+          sale_price_xof: number
+          shop_id: string
+          sku: string | null
+          unit: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          alert_threshold?: number
+          barcode?: string | null
+          category_id?: string | null
+          created_at?: string
+          id?: string
+          is_archived?: boolean
+          name: string
+          photo_path?: string | null
+          purchase_price_xof?: number
+          quantity?: number
+          sale_price_xof?: number
+          shop_id: string
+          sku?: string | null
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          alert_threshold?: number
+          barcode?: string | null
+          category_id?: string | null
+          created_at?: string
+          id?: string
+          is_archived?: boolean
+          name?: string
+          photo_path?: string | null
+          purchase_price_xof?: number
+          quantity?: number
+          sale_price_xof?: number
+          shop_id?: string
+          sku?: string | null
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -251,6 +351,64 @@ export type Database = {
           },
         ]
       }
+      stock_movements: {
+        Row: {
+          client_op_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database["public"]["Enums"]["stock_movement_kind"]
+          occurred_at: string
+          product_id: string
+          quantity_after: number
+          quantity_delta: number
+          reason: string | null
+          shop_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_op_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["stock_movement_kind"]
+          occurred_at?: string
+          product_id: string
+          quantity_after: number
+          quantity_delta: number
+          reason?: string | null
+          shop_id: string
+        }
+        Update: {
+          client_op_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["stock_movement_kind"]
+          occurred_at?: string
+          product_id?: string
+          quantity_after?: number
+          quantity_delta?: number
+          reason?: string | null
+          shop_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_movements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -289,6 +447,18 @@ export type Database = {
         }
         Returns: boolean
       }
+      my_shop_id: { Args: Record<PropertyKey, never>; Returns: string }
+      record_stock_movement: {
+        Args: {
+          p_client_op_id: string
+          p_kind: Database["public"]["Enums"]["stock_movement_kind"]
+          p_occurred_at?: string
+          p_product_id: string
+          p_quantity: number
+          p_reason?: string
+        }
+        Returns: Json
+      }
       review_payment: {
         Args: { approve: boolean; note?: string; payment_id: string }
         Returns: Database["public"]["Enums"]["payment_status"]
@@ -304,6 +474,13 @@ export type Database = {
         | "virement"
         | "especes"
       payment_status: "pending" | "approved" | "rejected"
+      stock_movement_kind:
+        | "initial"
+        | "entry"
+        | "exit"
+        | "adjustment"
+        | "inventory"
+        | "sale"
       subscription_status:
         | "trialing"
         | "active"
@@ -447,6 +624,14 @@ export const Constants = {
         "especes",
       ],
       payment_status: ["pending", "approved", "rejected"],
+      stock_movement_kind: [
+        "initial",
+        "entry",
+        "exit",
+        "adjustment",
+        "inventory",
+        "sale",
+      ],
       subscription_status: [
         "trialing",
         "active",

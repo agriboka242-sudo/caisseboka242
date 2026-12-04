@@ -47,11 +47,16 @@ export function AppShell({ items, badge, userLabel, home, children }: { items: N
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
 
   async function signOut() {
+    setSigningOut(true);
+    setSignOutError(null);
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) { setSignOutError("Déconnexion impossible. Réessayez."); setSigningOut(false); return; }
     navigate({ to: "/auth", replace: true });
   }
 
@@ -64,9 +69,10 @@ export function AppShell({ items, badge, userLabel, home, children }: { items: N
       <div className="flex-1"><Nav items={items} onNavigate={() => setOpen(false)} /></div>
       <div className="border-t border-sidebar-border pt-4">
         <p className="truncate px-3 text-xs text-sidebar-foreground/60">{userLabel}</p>
-        <button onClick={signOut} className="mt-2 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent">
+        <Button variant="ghost" disabled={signingOut} onClick={signOut} className="mt-2 flex w-full justify-start gap-3 px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent">
           <LogOut className="size-4" /> Déconnexion
-        </button>
+        </Button>
+        {signOutError && <p role="alert" className="px-3 text-xs text-sidebar-foreground">{signOutError}</p>}
       </div>
     </div>
   );

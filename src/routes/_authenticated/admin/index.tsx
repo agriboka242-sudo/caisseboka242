@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/app/States";
+import { privatePageHead } from "@/lib/page-head";
 
 const statsQuery = queryOptions({
   queryKey: ["admin", "stats"],
@@ -19,7 +20,7 @@ const statsQuery = queryOptions({
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(statsQuery),
-  head: () => ({ meta: [{ title: "Super Admin — AFRICAPOS" }, { name: "robots", content: "noindex" }] }),
+  head: () => privatePageHead("Super Admin — AFRICAPOS", "Consultez les boutiques et les abonnements de la plateforme AFRICAPOS."),
   component: AdminHome,
 });
 

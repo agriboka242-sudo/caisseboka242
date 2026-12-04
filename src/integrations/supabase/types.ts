@@ -114,6 +114,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_my_shop: {
+        Args: { full_name: string; phone?: string; shop_name: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

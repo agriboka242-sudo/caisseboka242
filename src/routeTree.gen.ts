@@ -19,6 +19,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TarifsRouteImport } from './routes/tarifs'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedAppRouteRouteImport } from './routes/_authenticated/app/route'
+import { Route as AuthenticatedConfigurationRouteImport } from './routes/_authenticated/configuration'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminBoutiquesRouteImport } from './routes/_authenticated/admin/boutiques'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
@@ -73,6 +74,12 @@ const AuthenticatedAppRouteRoute = AuthenticatedAppRouteRouteImport.update({
   path: '/app',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedConfigurationRoute =
+  AuthenticatedConfigurationRouteImport.update({
+    id: '/configuration',
+    path: '/configuration',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/tarifs': typeof TarifsRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/app': typeof AuthenticatedAppRouteRouteWithChildren
+  '/configuration': typeof AuthenticatedConfigurationRoute
   '/admin/boutiques': typeof AuthenticatedAdminBoutiquesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -119,6 +127,7 @@ export interface FileRoutesByTo {
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tarifs': typeof TarifsRoute
+  '/configuration': typeof AuthenticatedConfigurationRoute
   '/admin/boutiques': typeof AuthenticatedAdminBoutiquesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -136,6 +145,7 @@ export interface FileRoutesById {
   '/tarifs': typeof TarifsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/app': typeof AuthenticatedAppRouteRouteWithChildren
+  '/_authenticated/configuration': typeof AuthenticatedConfigurationRoute
   '/_authenticated/admin/boutiques': typeof AuthenticatedAdminBoutiquesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/tarifs'
     | '/admin'
     | '/app'
+    | '/configuration'
     | '/admin/boutiques'
     | '/app/parametres'
     | '/admin/'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/mot-de-passe-oublie'
     | '/reset-password'
     | '/tarifs'
+    | '/configuration'
     | '/admin/boutiques'
     | '/app/parametres'
     | '/admin'
@@ -182,6 +194,7 @@ export interface FileRouteTypes {
     | '/tarifs'
     | '/_authenticated/admin'
     | '/_authenticated/app'
+    | '/_authenticated/configuration'
     | '/_authenticated/admin/boutiques'
     | '/_authenticated/app/parametres'
     | '/_authenticated/admin/'
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/configuration': {
+      id: '/_authenticated/configuration'
+      path: '/configuration'
+      fullPath: '/configuration'
+      preLoaderRoute: typeof AuthenticatedConfigurationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -336,11 +356,13 @@ const AuthenticatedAppRouteRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedAppRouteRoute: typeof AuthenticatedAppRouteRouteWithChildren
+  AuthenticatedConfigurationRoute: typeof AuthenticatedConfigurationRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedAppRouteRoute: AuthenticatedAppRouteRouteWithChildren,
+  AuthenticatedConfigurationRoute: AuthenticatedConfigurationRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -31,8 +31,11 @@ use the editor.
 
 ## AFRICAPOS architecture
 - Roles live in public.user_roles (app_role: super_admin, merchant), checked with has_role(); why: avoid privilege escalation.
-- Signup trigger handle_new_user creates profile, shop (trial 14 days, XOF, Africa/Abidjan, CI) and merchant role; why: every account gets a usable shop without client writes.
+- Signup trigger handle_new_user creates only profile and merchant role; the authenticated create_my_shop RPC creates a shop atomically during onboarding, with server-controlled defaults and a unique owner index; why: configuration precedes dashboard access and concurrent requests cannot create two shops.
 - Billing fields on shops (subscription_status, trial_ends_at, owner_id) are blocked for owners by trigger protect_shop_billing; why: merchants must not extend their own trial.
 - Protected pages live under src/routes/_authenticated/ (app/ = merchant, admin/ = super admin gated in beforeLoad); why: single client-side gate, SSR off for session pages.
 - Account context (roles, profile, shop) is one query, accountQueryOptions in src/lib/account.ts, key ["account"]; why: layouts and guards share one cache entry.
 - UI copy is French; schema changes are shown to the user as SQL migrations; why: user requirement.
+- Merchant layout checks role and shop existence; onboarding lives outside that layout under the shared authentication gate; why: missing-shop users can configure without redirect loops.
+- Root owns the sole auth event listener, including recovery-session marking; recovery page validates the user and never accepts an ordinary session as recovery; why: avoid competing listeners and accidental password changes.
+- Authenticated shop creation uses a server-function wrapper with RLS-scoped context, calling the narrowly privileged RPC; why: the caller cannot supply owner, billing fields, or roles.

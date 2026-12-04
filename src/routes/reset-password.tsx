@@ -2,6 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { recoveryAllowed } from "@/lib/onboarding";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,29 +27,37 @@ export const Route = createFileRoute("/reset-password")({
 
 function Reset() {
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const [ready, setReady] = useState<boolean | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const isRecovery = window.location.hash.includes("type=recovery");
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setReady(true);
-    });
-    supabase.auth.getSession().then(({ data: s }) => setReady(isRecovery || !!s.session));
-    return () => data.subscription.unsubscribe();
+    const isRecovery = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
+    let active = true;
+    supabase.auth.getUser().then(({ data, error }) => {
+      if (active) setReady(!error && recoveryAllowed(data.user?.id ?? null, window.sessionStorage.getItem("africapos-recovery-user"), isRecovery));
+    }).catch(() => { if (active) setReady(false); });
+    return () => { active = false; };
   }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const password = String(new FormData(e.currentTarget).get("password") ?? "");
+    if (!ready) return;
+    setError(null);
+    const form = new FormData(e.currentTarget);
+    const password = String(form.get("password") ?? "");
+    if (password !== String(form.get("confirmation") ?? "")) return setError("Les mots de passe ne correspondent pas.");
     if (password.length < 8) return setError("8 caractères minimum.");
     setPending(true);
     const { error } = await supabase.auth.updateUser({ password });
     setPending(false);
     if (error) return setError("Impossible de modifier le mot de passe. Le lien a peut-être expiré.");
     toast.success("Mot de passe modifié.");
-    navigate({ to: "/app", replace: true });
+    window.sessionStorage.removeItem("africapos-recovery-user");
+    await qc.cancelQueries(); qc.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
   }
 
   return (
@@ -60,6 +70,7 @@ function Reset() {
         ) : (
           <form onSubmit={onSubmit} className="mt-6 grid gap-4">
             <div className="grid gap-1.5"><Label htmlFor="password">Nouveau mot de passe</Label><Input id="password" name="password" type="password" autoComplete="new-password" required className="h-11" /></div>
+            <div className="grid gap-1.5"><Label htmlFor="confirmation">Confirmer le mot de passe</Label><Input id="confirmation" name="confirmation" type="password" autoComplete="new-password" required minLength={8} className="h-11" /></div>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
             <Button type="submit" disabled={pending || ready === null} className="h-11">{pending && <Loader2 className="animate-spin" />}Enregistrer</Button>
           </form>

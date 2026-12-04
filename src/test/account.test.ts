@@ -16,7 +16,7 @@ describe("homePathFor", () => {
   it("sends super admins to /admin", () => {
     expect(homePathFor({ ...base, roles: ["super_admin"] })).toBe("/admin");
   });
-  it("sends merchants to /app", () => {
-    expect(homePathFor({ ...base, roles: ["merchant"] })).toBe("/app");
+  it("sends merchants without a shop to configuration", () => {
+    expect(homePathFor({ ...base, roles: ["merchant"] })).toBe("/configuration");
   });
 });

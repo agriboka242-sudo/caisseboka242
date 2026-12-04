@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { merchantDestination } from "@/lib/onboarding";
 
 export type AppRole = Database["public"]["Enums"]["app_role"];
 export type Shop = Database["public"]["Tables"]["shops"]["Row"];
@@ -39,8 +40,8 @@ export const accountQueryOptions = () =>
     },
   });
 
-export function homePathFor(account: Account | null): "/admin" | "/app" {
-  return account?.roles.includes("super_admin") ? "/admin" : "/app";
+export function homePathFor(account: Account | null): "/admin" | "/app" | "/configuration" | "/auth" | "/acces-refuse" {
+  return account?.roles.includes("super_admin") ? "/admin" : merchantDestination(account);
 }
 
 /** Whole days left in the trial, never negative. */

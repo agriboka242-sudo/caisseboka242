@@ -55,7 +55,6 @@ function AuthPage() {
       if (error) setError(authErrorMessage(error.message));
       else await account.refetch();
     } else {
-      const shopName = String(f.get("shop_name") ?? "").trim();
       const fullName = String(f.get("full_name") ?? "").trim();
       if (password.length < 8) {
         setError("Le mot de passe doit contenir au moins 8 caractères.");
@@ -66,12 +65,13 @@ function AuthPage() {
         email,
         password,
         options: {
-          emailRedirectTo: window.location.origin + "/auth",
-          data: { full_name: fullName, shop_name: shopName, phone: String(f.get("phone") ?? "").trim() },
+          emailRedirectTo: window.location.origin,
+          data: { full_name: fullName },
         },
       });
       if (error) setError(authErrorMessage(error.message));
       else if (!data.session) setSentTo(email);
+      else await account.refetch();
     }
     setPending(false);
   }
@@ -93,7 +93,7 @@ function AuthPage() {
             <div className="text-center">
               <MailCheck className="mx-auto size-12 text-success" />
               <h1 className="mt-4 text-2xl font-bold">Vérifiez votre e-mail</h1>
-              <p className="mt-2 text-sm text-muted-foreground">Un lien de confirmation a été envoyé à <strong>{sentTo}</strong>. Cliquez dessus pour activer votre boutique.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Un lien de confirmation a été envoyé à <strong>{sentTo}</strong>. Confirmez votre e-mail, puis connectez-vous pour configurer votre boutique.</p>
               <Button variant="outline" className="mt-6" onClick={() => setSentTo(null)}>Retour</Button>
             </div>
           ) : (
@@ -110,9 +110,7 @@ function AuthPage() {
               <form onSubmit={onSubmit} className="grid gap-4" key={mode}>
                 {mode === "signup" && (
                   <>
-                    <Field id="full_name" label="Nom complet" required autoComplete="name" />
-                    <Field id="shop_name" label="Nom de la boutique" required />
-                    <Field id="phone" label="Téléphone (facultatif)" type="tel" autoComplete="tel" />
+                    <Field id="full_name" label="Nom complet" required minLength={2} maxLength={100} autoComplete="name" />
                   </>
                 )}
                 <Field id="email" label="E-mail" type="email" required autoComplete="email" />

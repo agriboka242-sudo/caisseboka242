@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState, PageHeader } from "@/components/app/States";
 import { formatDate } from "@/lib/account";
+import { privatePageHead } from "@/lib/page-head";
 
 const shopsQuery = queryOptions({
   queryKey: ["admin", "shops"],
@@ -24,7 +25,7 @@ const statusLabel: Record<string, string> = { trialing: "Essai", active: "Actif"
 
 export const Route = createFileRoute("/_authenticated/admin/boutiques")({
   loader: ({ context }) => context.queryClient.ensureQueryData(shopsQuery),
-  head: () => ({ meta: [{ title: "Boutiques — Super Admin AFRICAPOS" }, { name: "robots", content: "noindex" }] }),
+  head: () => privatePageHead("Boutiques — Super Admin AFRICAPOS", "Consultez les boutiques inscrites et leur statut d'abonnement AFRICAPOS."),
   component: Shops,
 });
 

@@ -1,9 +1,10 @@
-import { createFileRoute, Outlet, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { LayoutDashboard, Package, Receipt, Settings, ShoppingCart, BarChart3 } from "lucide-react";
 import { AppShell, type NavItem } from "@/components/app/AppShell";
 import { ErrorState, LoadingScreen } from "@/components/app/States";
 import { accountQueryOptions } from "@/lib/account";
+import { merchantDestination } from "@/lib/onboarding";
 
 const items: NavItem[] = [
   { to: "/app", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
@@ -15,6 +16,11 @@ const items: NavItem[] = [
 ];
 
 export const Route = createFileRoute("/_authenticated/app")({
+  beforeLoad: async ({ context }) => {
+    const account = await context.queryClient.ensureQueryData(accountQueryOptions());
+    const destination = merchantDestination(account);
+    if (destination !== "/app") throw redirect({ to: destination });
+  },
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQueryOptions()),
   pendingComponent: () => <LoadingScreen />,
   errorComponent: MerchantError,

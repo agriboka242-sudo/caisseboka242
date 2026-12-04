@@ -9,9 +9,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/app/States";
 import { accountQueryOptions } from "@/lib/account";
+import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/app/parametres")({
-  head: () => ({ meta: [{ title: "Paramètres — AFRICAPOS" }, { name: "robots", content: "noindex" }] }),
+  head: () => privatePageHead("Paramètres — AFRICAPOS", "Modifiez votre profil et les informations de votre boutique AFRICAPOS."),
   component: Settings,
 });
 

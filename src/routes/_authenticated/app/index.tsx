@@ -4,9 +4,10 @@ import { CalendarClock, Package, Receipt, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState, PageHeader } from "@/components/app/States";
 import { accountQueryOptions, formatDate, trialDaysLeft } from "@/lib/account";
+import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/app/")({
-  head: () => ({ meta: [{ title: "Tableau de bord — AFRICAPOS" }, { name: "robots", content: "noindex" }] }),
+  head: () => privatePageHead("Tableau de bord — AFRICAPOS", "Suivez l'activité et l'abonnement de votre boutique AFRICAPOS."),
   component: Dashboard,
 });
 

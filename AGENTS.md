@@ -43,3 +43,6 @@ use the editor.
 - protect_shop_billing also blocks plan_id and current_period_end for the authenticated role; why: same billing protection as trial fields.
 - Payment proofs live in private bucket payment-proofs under <shop_id>/ and are opened by short signed URLs; why: proofs are private.
 - Expired status is derived client-side by effectiveStatus() in src/lib/admin.ts (ended trial or period); why: no scheduled job needed.
+- Inventory uses the existing shop_id as store identity with owner-scoped RLS and private product photos; why: preserve the existing shop model and tenant isolation.
+- All stock changes go through the transactional record_stock_movement RPC; persist one client operation UUID per future offline sale line and replay that same operation without a separate stock decrement; why: unique operation IDs and product row locks prevent double-counting and lost updates.
+- Products with stock or movement history are archived instead of deleted; why: retain an auditable stock ledger.

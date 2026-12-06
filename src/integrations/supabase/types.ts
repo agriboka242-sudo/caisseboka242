@@ -363,6 +363,7 @@ export type Database = {
           quantity_after: number
           quantity_delta: number
           reason: string | null
+          requested_quantity: number | null
           shop_id: string
         }
         ComputedFields: never
@@ -377,6 +378,7 @@ export type Database = {
           quantity_after: number
           quantity_delta: number
           reason?: string | null
+          requested_quantity?: number | null
           shop_id: string
         }
         Update: {
@@ -390,6 +392,7 @@ export type Database = {
           quantity_after?: number
           quantity_delta?: number
           reason?: string | null
+          requested_quantity?: number | null
           shop_id?: string
         }
         Relationships: [

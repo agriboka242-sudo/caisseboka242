@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, redirect, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { LayoutDashboard, Package, Receipt, Settings, ShoppingCart, BarChart3 } from "lucide-react";
+import { LayoutDashboard, Package, Receipt, Settings, ShoppingCart, BarChart3, Tags, Boxes } from "lucide-react";
 import { AppShell, type NavItem } from "@/components/app/AppShell";
 import { ErrorState, LoadingScreen } from "@/components/app/States";
 import { accountQueryOptions } from "@/lib/account";
@@ -9,7 +9,9 @@ import { merchantDestination } from "@/lib/onboarding";
 const items: NavItem[] = [
   { to: "/app", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
   { to: "/app", label: "Caisse", icon: ShoppingCart, soon: true },
-  { to: "/app", label: "Produits", icon: Package, soon: true },
+  { to: "/app/produits", label: "Produits", icon: Package },
+  { to: "/app/categories", label: "Catégories", icon: Tags },
+  { to: "/app/stocks", label: "Stocks", icon: Boxes },
   { to: "/app", label: "Ventes", icon: Receipt, soon: true },
   { to: "/app", label: "Rapports", icon: BarChart3, soon: true },
   { to: "/app/parametres", label: "Paramètres", icon: Settings },

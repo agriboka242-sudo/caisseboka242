@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export function MovementDialog({ products, open, onOpenChange, initialProductId,
   const [qty, setQty] = useState("");
   const [reason, setReason] = useState("");
   // Keep one operation id per attempt so a retry after a network error is not counted twice.
-  const [pending, setPending] = useState<StockOperation | null>(null);
+  const pending = useRef<StockOperation | null>(null);
   const product = products.find((p) => p.id === productId);
   const n = Number(qty.replace(",", "."));
   const after = product && qty !== "" ? previewMovement(kind, Number(product.quantity), n) : null;
@@ -30,13 +30,12 @@ export function MovementDialog({ products, open, onOpenChange, initialProductId,
   const save = useMutation({
     mutationFn: async () => {
       if (!product) throw new Error("Choisissez un produit.");
-      if (after === null) throw new Error("Quantité invalide pour ce mouvement.");
-      const same = pending && pending.productId === product.id && pending.kind === kind && pending.quantity === n;
-      const op = same ? pending : newStockOperation({ productId: product.id, kind, quantity: n, reason: reason.trim() || undefined });
-      setPending(op);
+      if (!pending.current && after === null) throw new Error("Quantité invalide pour ce mouvement.");
+      const op = pending.current ?? newStockOperation({ productId: product.id, kind, quantity: n, reason: reason.trim() || undefined });
+      pending.current = op;
       return applyStockOperation(op);
     },
-    onSuccess: (r) => { toast.success(`Mouvement enregistré. Nouveau stock : ${formatQty(r.quantity_after)}`); setPending(null); setQty(""); setReason(""); onOpenChange(false); },
+    onSuccess: (r) => { toast.success(`Mouvement enregistré. Nouveau stock : ${formatQty(r.quantity_after)}`); pending.current = null; setQty(""); setReason(""); onOpenChange(false); },
     onError: (e) => toast.error(e.message),
     onSettled: () => qc.invalidateQueries({ queryKey: ["inventory"] }),
   });
@@ -47,6 +46,7 @@ export function MovementDialog({ products, open, onOpenChange, initialProductId,
       <DialogContent>
         <DialogHeader><DialogTitle>Mouvement de stock</DialogTitle></DialogHeader>
         <form onSubmit={submit} className="grid gap-4">
+          <fieldset disabled={save.isPending || pending.current !== null} className="grid gap-4">
           <div className="grid gap-1.5">
             <Label htmlFor="mp">Produit</Label>
             <select id="mp" className="h-10 rounded-md border bg-background px-3 text-sm" value={productId} onChange={(e) => setProductId(e.target.value)}>
@@ -70,7 +70,8 @@ export function MovementDialog({ products, open, onOpenChange, initialProductId,
               {after === null ? "Quantité invalide ou stock insuffisant." : `Stock actuel ${formatQty(product.quantity)} → ${formatQty(after)} ${unitLabel(product.unit)}`}
             </p>
           )}
-          <DialogFooter><Button type="submit" disabled={save.isPending || after === null}>Enregistrer</Button></DialogFooter>
+          </fieldset>
+          <DialogFooter><Button type="submit" disabled={save.isPending || (after === null && !pending.current)}>{pending.current && !save.isPending ? "Réessayer" : "Enregistrer"}</Button></DialogFooter>
         </form>
       </DialogContent>
     </Dialog>

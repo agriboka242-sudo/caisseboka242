@@ -34,6 +34,8 @@ import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAppCategoriesRouteImport } from './routes/_authenticated/app/categories'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
 import { Route as AuthenticatedAppProduitsRouteImport } from './routes/_authenticated/app/produits'
+import { Route as AuthenticatedAppStocksIndexRouteImport } from './routes/_authenticated/app/stocks/index'
+import { Route as AuthenticatedAppStocksHistoriqueRouteImport } from './routes/_authenticated/app/stocks/historique'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -171,6 +173,18 @@ const AuthenticatedAppProduitsRoute =
     path: '/produits',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppStocksIndexRoute =
+  AuthenticatedAppStocksIndexRouteImport.update({
+    id: '/stocks/',
+    path: '/stocks/',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppStocksHistoriqueRoute =
+  AuthenticatedAppStocksHistoriqueRouteImport.update({
+    id: '/stocks/historique',
+    path: '/stocks/historique',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -197,6 +211,8 @@ export interface FileRoutesByFullPath {
   '/app/produits': typeof AuthenticatedAppProduitsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/app/stocks/historique': typeof AuthenticatedAppStocksHistoriqueRoute
+  '/app/stocks/': typeof AuthenticatedAppStocksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -221,6 +237,8 @@ export interface FileRoutesByTo {
   '/app/produits': typeof AuthenticatedAppProduitsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/app/stocks/historique': typeof AuthenticatedAppStocksHistoriqueRoute
+  '/app/stocks': typeof AuthenticatedAppStocksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -249,6 +267,8 @@ export interface FileRoutesById {
   '/_authenticated/app/produits': typeof AuthenticatedAppProduitsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/app/stocks/historique': typeof AuthenticatedAppStocksHistoriqueRoute
+  '/_authenticated/app/stocks/': typeof AuthenticatedAppStocksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -277,6 +297,8 @@ export interface FileRouteTypes {
     | '/app/produits'
     | '/admin/'
     | '/app/'
+    | '/app/stocks/historique'
+    | '/app/stocks/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -301,6 +323,8 @@ export interface FileRouteTypes {
     | '/app/produits'
     | '/admin'
     | '/app'
+    | '/app/stocks/historique'
+    | '/app/stocks'
   id:
     | '__root__'
     | '/'
@@ -328,6 +352,8 @@ export interface FileRouteTypes {
     | '/_authenticated/app/produits'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
+    | '/_authenticated/app/stocks/historique'
+    | '/_authenticated/app/stocks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -518,6 +544,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppProduitsRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/stocks/': {
+      id: '/_authenticated/app/stocks/'
+      path: '/stocks'
+      fullPath: '/app/stocks/'
+      preLoaderRoute: typeof AuthenticatedAppStocksIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/stocks/historique': {
+      id: '/_authenticated/app/stocks/historique'
+      path: '/stocks/historique'
+      fullPath: '/app/stocks/historique'
+      preLoaderRoute: typeof AuthenticatedAppStocksHistoriqueRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
   }
 }
 
@@ -558,6 +598,8 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
   AuthenticatedAppProduitsRoute: typeof AuthenticatedAppProduitsRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppStocksHistoriqueRoute: typeof AuthenticatedAppStocksHistoriqueRoute
+  AuthenticatedAppStocksIndexRoute: typeof AuthenticatedAppStocksIndexRoute
 }
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
@@ -565,6 +607,8 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
   AuthenticatedAppProduitsRoute: AuthenticatedAppProduitsRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppStocksHistoriqueRoute: AuthenticatedAppStocksHistoriqueRoute,
+  AuthenticatedAppStocksIndexRoute: AuthenticatedAppStocksIndexRoute,
 }
 
 const AuthenticatedAppRouteRouteWithChildren =

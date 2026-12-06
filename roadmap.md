@@ -8,3 +8,9 @@
 - [x] 10 pages /admin, validation transactionnelle des paiements, journal d'audit, forfaits, paramètres.
 - [ ] Formulaire commerçant pour déclarer un paiement avec preuve (non demandé dans cette étape).
 - [ ] Vérification réelle avec un compte Super Admin : aucun compte n'a encore ce rôle.
+
+# Produits, catégories et stocks
+- [ ] Catalogue, photos privées, catégories et suppression contrôlée.
+- [ ] Entrées, sorties, ajustements, inventaires, historique et alertes.
+- [ ] Isolation boutique, opérations atomiques et identifiants anti-double décompte.
+- [ ] Tests automatisés, vérification en session commerçant et migrations SQL fournies.

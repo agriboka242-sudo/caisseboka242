@@ -33,6 +33,7 @@ import { Route as AuthenticatedAdminStatistiquesRouteImport } from './routes/_au
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAppCategoriesRouteImport } from './routes/_authenticated/app/categories'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
+import { Route as AuthenticatedAppProduitsRouteImport } from './routes/_authenticated/app/produits'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -164,6 +165,12 @@ const AuthenticatedAppParametresRoute =
     path: '/parametres',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppProduitsRoute =
+  AuthenticatedAppProduitsRouteImport.update({
+    id: '/produits',
+    path: '/produits',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
   '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
+  '/app/produits': typeof AuthenticatedAppProduitsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
 }
@@ -210,6 +218,7 @@ export interface FileRoutesByTo {
   '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
   '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
+  '/app/produits': typeof AuthenticatedAppProduitsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
 }
@@ -237,6 +246,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
   '/_authenticated/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
+  '/_authenticated/app/produits': typeof AuthenticatedAppProduitsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
 }
@@ -264,6 +274,7 @@ export interface FileRouteTypes {
     | '/admin/statistiques'
     | '/app/categories'
     | '/app/parametres'
+    | '/app/produits'
     | '/admin/'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
@@ -287,6 +298,7 @@ export interface FileRouteTypes {
     | '/admin/statistiques'
     | '/app/categories'
     | '/app/parametres'
+    | '/app/produits'
     | '/admin'
     | '/app'
   id:
@@ -313,6 +325,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/statistiques'
     | '/_authenticated/app/categories'
     | '/_authenticated/app/parametres'
+    | '/_authenticated/app/produits'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
   fileRoutesById: FileRoutesById
@@ -498,6 +511,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppParametresRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/produits': {
+      id: '/_authenticated/app/produits'
+      path: '/produits'
+      fullPath: '/app/produits'
+      preLoaderRoute: typeof AuthenticatedAppProduitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
   }
 }
 
@@ -536,12 +556,14 @@ const AuthenticatedAdminRouteRouteWithChildren =
 interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppCategoriesRoute: typeof AuthenticatedAppCategoriesRoute
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
+  AuthenticatedAppProduitsRoute: typeof AuthenticatedAppProduitsRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
 }
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppCategoriesRoute: AuthenticatedAppCategoriesRoute,
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
+  AuthenticatedAppProduitsRoute: AuthenticatedAppProduitsRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
 }
 

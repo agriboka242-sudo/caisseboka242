@@ -51,7 +51,7 @@ export function newStockOperation(input: Omit<StockOperation, "clientOpId" | "oc
 export async function applyStockOperation(op: StockOperation) {
   const { data, error } = await supabase.rpc("record_stock_movement", {
     p_client_op_id: op.clientOpId, p_product_id: op.productId, p_kind: op.kind, p_quantity: op.quantity,
-    p_reason: op.reason ?? undefined, p_occurred_at: op.occurredAt,
+    ...(op.reason ? { p_reason: op.reason } : {}), p_occurred_at: op.occurredAt,
   });
   if (error) throw new Error(dbMessage(error.message, "Mouvement refusé."));
   return data as { movement_id: string; quantity_after: number; duplicate: boolean };
@@ -68,7 +68,7 @@ export function dbMessage(message: string, fallback: string): string {
 export const productsQuery = queryOptions({
   queryKey: ["inventory", "products"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("products").select("*").order("name");
+    const { data, error } = await supabase.from("products").select("*").order("name").limit(1000);
     if (error) throw new Error("Impossible de charger les produits.");
     return data;
   },

@@ -1,0 +1,63 @@
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+import type { Product } from "@/lib/inventory";
+
+export type Sale = Database["public"]["Tables"]["sales"]["Row"];
+export type SaleItem = Database["public"]["Tables"]["sale_items"]["Row"];
+export type PaymentMethod = "especes" | "mobile_money";
+export const PAYMENT_LABELS: Record<PaymentMethod, string> = { especes: "Espèces", mobile_money: "Mobile money" };
+
+export interface CartLine { productId: string; quantity: number }
+
+/** Line total in whole XOF, rounded like the database does. */
+export const lineTotal = (quantity: number, unitPrice: number) => Math.round(quantity * unitPrice);
+
+export function cartTotal(lines: CartLine[], products: Pick<Product, "id" | "sale_price_xof">[]): number {
+  return lines.reduce((sum, l) => sum + lineTotal(l.quantity, products.find((p) => p.id === l.productId)?.sale_price_xof ?? 0), 0);
+}
+
+/** Change to give back for a cash payment, or null when the amount received does not cover the total. */
+export function changeDue(total: number, received: number): number | null {
+  return Number.isInteger(received) && received >= total ? received - total : null;
+}
+
+/** First line that asks for more than the stock on hand, if any. */
+export function overStockLine(lines: CartLine[], products: Pick<Product, "id" | "quantity">[]): CartLine | null {
+  return lines.find((l) => l.quantity > Number(products.find((p) => p.id === l.productId)?.quantity ?? 0)) ?? null;
+}
+
+/**
+ * A sale carries its own id, generated where it happens (online or, later, offline).
+ * The server records a given id once, so replaying a queued sale never deducts stock twice.
+ */
+export interface SaleOperation { saleId: string; lines: CartLine[]; paymentMethod: PaymentMethod; amountReceived: number | null; soldAt: string }
+export function newSaleOperation(input: Omit<SaleOperation, "saleId" | "soldAt">): SaleOperation {
+  return { ...input, saleId: crypto.randomUUID(), soldAt: new Date().toISOString() };
+}
+
+function saleMessage(message: string): string {
+  const known = ["Stock insuffisant", "Montant reçu", "Panier vide", "Quantité invalide", "Produit introuvable", "Produit archivé", "Montant de la vente"];
+  return known.some((k) => message.includes(k)) ? message : "Vente refusée. Réessayez.";
+}
+
+export async function applySaleOperation(op: SaleOperation) {
+  const { data, error } = await supabase.rpc("record_sale", {
+    p_sale_id: op.saleId,
+    p_items: op.lines.map((l) => ({ product_id: l.productId, quantity: l.quantity })),
+    p_payment_method: op.paymentMethod,
+    ...(op.amountReceived !== null ? { p_amount_received: op.amountReceived } : {}),
+    p_sold_at: op.soldAt,
+  });
+  if (error) throw new Error(saleMessage(error.message));
+  return data as { sale_id: string; total_xof: number; duplicate: boolean };
+}
+
+export const salesQuery = queryOptions({
+  queryKey: ["sales", "list"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("sales").select("*, sale_items(*)").order("sold_at", { ascending: false }).limit(200);
+    if (error) throw new Error("Impossible de charger les ventes.");
+    return data;
+  },
+});

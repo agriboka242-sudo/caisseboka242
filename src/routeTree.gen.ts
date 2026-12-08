@@ -31,9 +31,11 @@ import { Route as AuthenticatedAdminPaiementsRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminParametresRouteImport } from './routes/_authenticated/admin/parametres'
 import { Route as AuthenticatedAdminStatistiquesRouteImport } from './routes/_authenticated/admin/statistiques'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
+import { Route as AuthenticatedAppCaisseRouteImport } from './routes/_authenticated/app/caisse'
 import { Route as AuthenticatedAppCategoriesRouteImport } from './routes/_authenticated/app/categories'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
 import { Route as AuthenticatedAppProduitsRouteImport } from './routes/_authenticated/app/produits'
+import { Route as AuthenticatedAppVentesRouteImport } from './routes/_authenticated/app/ventes'
 import { Route as AuthenticatedAppStocksIndexRouteImport } from './routes/_authenticated/app/stocks/index'
 import { Route as AuthenticatedAppStocksHistoriqueRouteImport } from './routes/_authenticated/app/stocks/historique'
 
@@ -155,6 +157,11 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppCaisseRoute = AuthenticatedAppCaisseRouteImport.update({
+  id: '/caisse',
+  path: '/caisse',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
 const AuthenticatedAppCategoriesRoute =
   AuthenticatedAppCategoriesRouteImport.update({
     id: '/categories',
@@ -173,6 +180,11 @@ const AuthenticatedAppProduitsRoute =
     path: '/produits',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppVentesRoute = AuthenticatedAppVentesRouteImport.update({
+  id: '/ventes',
+  path: '/ventes',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
 const AuthenticatedAppStocksIndexRoute =
   AuthenticatedAppStocksIndexRouteImport.update({
     id: '/stocks/',
@@ -206,9 +218,11 @@ export interface FileRoutesByFullPath {
   '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
   '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
+  '/app/caisse': typeof AuthenticatedAppCaisseRoute
   '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app/produits': typeof AuthenticatedAppProduitsRoute
+  '/app/ventes': typeof AuthenticatedAppVentesRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
   '/app/stocks/historique': typeof AuthenticatedAppStocksHistoriqueRoute
@@ -232,9 +246,11 @@ export interface FileRoutesByTo {
   '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
   '/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
+  '/app/caisse': typeof AuthenticatedAppCaisseRoute
   '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app/produits': typeof AuthenticatedAppProduitsRoute
+  '/app/ventes': typeof AuthenticatedAppVentesRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/stocks/historique': typeof AuthenticatedAppStocksHistoriqueRoute
@@ -262,9 +278,11 @@ export interface FileRoutesById {
   '/_authenticated/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/_authenticated/admin/parametres': typeof AuthenticatedAdminParametresRoute
   '/_authenticated/admin/statistiques': typeof AuthenticatedAdminStatistiquesRoute
+  '/_authenticated/app/caisse': typeof AuthenticatedAppCaisseRoute
   '/_authenticated/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/app/produits': typeof AuthenticatedAppProduitsRoute
+  '/_authenticated/app/ventes': typeof AuthenticatedAppVentesRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
   '/_authenticated/app/stocks/historique': typeof AuthenticatedAppStocksHistoriqueRoute
@@ -292,9 +310,11 @@ export interface FileRouteTypes {
     | '/admin/paiements'
     | '/admin/parametres'
     | '/admin/statistiques'
+    | '/app/caisse'
     | '/app/categories'
     | '/app/parametres'
     | '/app/produits'
+    | '/app/ventes'
     | '/admin/'
     | '/app/'
     | '/app/stocks/historique'
@@ -318,9 +338,11 @@ export interface FileRouteTypes {
     | '/admin/paiements'
     | '/admin/parametres'
     | '/admin/statistiques'
+    | '/app/caisse'
     | '/app/categories'
     | '/app/parametres'
     | '/app/produits'
+    | '/app/ventes'
     | '/admin'
     | '/app'
     | '/app/stocks/historique'
@@ -347,9 +369,11 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/paiements'
     | '/_authenticated/admin/parametres'
     | '/_authenticated/admin/statistiques'
+    | '/_authenticated/app/caisse'
     | '/_authenticated/app/categories'
     | '/_authenticated/app/parametres'
     | '/_authenticated/app/produits'
+    | '/_authenticated/app/ventes'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
     | '/_authenticated/app/stocks/historique'
@@ -523,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/caisse': {
+      id: '/_authenticated/app/caisse'
+      path: '/caisse'
+      fullPath: '/app/caisse'
+      preLoaderRoute: typeof AuthenticatedAppCaisseRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/app/categories': {
       id: '/_authenticated/app/categories'
       path: '/categories'
@@ -542,6 +573,13 @@ declare module '@tanstack/react-router' {
       path: '/produits'
       fullPath: '/app/produits'
       preLoaderRoute: typeof AuthenticatedAppProduitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/ventes': {
+      id: '/_authenticated/app/ventes'
+      path: '/ventes'
+      fullPath: '/app/ventes'
+      preLoaderRoute: typeof AuthenticatedAppVentesRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/stocks/': {
@@ -594,18 +632,22 @@ const AuthenticatedAdminRouteRouteWithChildren =
   )
 
 interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppCaisseRoute: typeof AuthenticatedAppCaisseRoute
   AuthenticatedAppCategoriesRoute: typeof AuthenticatedAppCategoriesRoute
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
   AuthenticatedAppProduitsRoute: typeof AuthenticatedAppProduitsRoute
+  AuthenticatedAppVentesRoute: typeof AuthenticatedAppVentesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
   AuthenticatedAppStocksHistoriqueRoute: typeof AuthenticatedAppStocksHistoriqueRoute
   AuthenticatedAppStocksIndexRoute: typeof AuthenticatedAppStocksIndexRoute
 }
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppCaisseRoute: AuthenticatedAppCaisseRoute,
   AuthenticatedAppCategoriesRoute: AuthenticatedAppCategoriesRoute,
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
   AuthenticatedAppProduitsRoute: AuthenticatedAppProduitsRoute,
+  AuthenticatedAppVentesRoute: AuthenticatedAppVentesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
   AuthenticatedAppStocksHistoriqueRoute: AuthenticatedAppStocksHistoriqueRoute,
   AuthenticatedAppStocksIndexRoute: AuthenticatedAppStocksIndexRoute,

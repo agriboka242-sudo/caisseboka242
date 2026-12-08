@@ -290,6 +290,104 @@ export type Database = {
         }
         Relationships: []
       }
+      sale_items: {
+        Row: {
+          id: string
+          line_total_xof: number
+          product_id: string
+          product_name: string
+          quantity: number
+          sale_id: string
+          shop_id: string
+          unit_price_xof: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          line_total_xof: number
+          product_id: string
+          product_name: string
+          quantity: number
+          sale_id: string
+          shop_id: string
+          unit_price_xof: number
+        }
+        Update: {
+          id?: string
+          line_total_xof?: number
+          product_id?: string
+          product_name?: string
+          quantity?: number
+          sale_id?: string
+          shop_id?: string
+          unit_price_xof?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sale_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sale_items_sale_id_fkey"
+            columns: ["sale_id"]
+            isOneToOne: false
+            referencedRelation: "sales"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sale_items_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales: {
+        Row: {
+          amount_received_xof: number | null
+          created_at: string
+          created_by: string | null
+          id: string
+          payment_method: string
+          shop_id: string
+          sold_at: string
+          total_xof: number
+        }
+        ComputedFields: never
+        Insert: {
+          amount_received_xof?: number | null
+          created_at?: string
+          created_by?: string | null
+          id: string
+          payment_method: string
+          shop_id: string
+          sold_at?: string
+          total_xof?: number
+        }
+        Update: {
+          amount_received_xof?: number | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          payment_method?: string
+          shop_id?: string
+          sold_at?: string
+          total_xof?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shops: {
         Row: {
           country_code: string
@@ -364,6 +462,7 @@ export type Database = {
           quantity_delta: number
           reason: string | null
           requested_quantity: number | null
+          sale_id: string | null
           shop_id: string
         }
         ComputedFields: never
@@ -379,6 +478,7 @@ export type Database = {
           quantity_delta: number
           reason?: string | null
           requested_quantity?: number | null
+          sale_id?: string | null
           shop_id: string
         }
         Update: {
@@ -393,6 +493,7 @@ export type Database = {
           quantity_delta?: number
           reason?: string | null
           requested_quantity?: number | null
+          sale_id?: string | null
           shop_id?: string
         }
         Relationships: [
@@ -401,6 +502,13 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_sale_id_fkey"
+            columns: ["sale_id"]
+            isOneToOne: false
+            referencedRelation: "sales"
             referencedColumns: ["id"]
           },
           {
@@ -451,6 +559,16 @@ export type Database = {
         Returns: boolean
       }
       my_shop_id: { Args: Record<PropertyKey, never>; Returns: string }
+      record_sale: {
+        Args: {
+          p_amount_received?: number
+          p_items: Json
+          p_payment_method: string
+          p_sale_id: string
+          p_sold_at?: string
+        }
+        Returns: Json
+      }
       record_stock_movement: {
         Args: {
           p_client_op_id: string

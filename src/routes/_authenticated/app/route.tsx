@@ -8,11 +8,11 @@ import { merchantDestination } from "@/lib/onboarding";
 
 const items: NavItem[] = [
   { to: "/app", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
-  { to: "/app", label: "Caisse", icon: ShoppingCart, soon: true },
+  { to: "/app/caisse", label: "Caisse", icon: ShoppingCart },
   { to: "/app/produits", label: "Produits", icon: Package },
   { to: "/app/categories", label: "Catégories", icon: Tags },
   { to: "/app/stocks", label: "Stocks", icon: Boxes },
-  { to: "/app", label: "Ventes", icon: Receipt, soon: true },
+  { to: "/app/ventes", label: "Ventes", icon: Receipt },
   { to: "/app", label: "Rapports", icon: BarChart3, soon: true },
   { to: "/app/parametres", label: "Paramètres", icon: Settings },
 ];

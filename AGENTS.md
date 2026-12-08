@@ -44,5 +44,6 @@ use the editor.
 - Payment proofs live in private bucket payment-proofs under <shop_id>/ and are opened by short signed URLs; why: proofs are private.
 - Expired status is derived client-side by effectiveStatus() in src/lib/admin.ts (ended trial or period); why: no scheduled job needed.
 - Inventory uses the existing shop_id as store identity with owner-scoped RLS and private product photos; why: preserve the existing shop model and tenant isolation.
-- All stock changes go through the transactional record_stock_movement RPC; persist one client operation UUID per future offline sale line and replay that same operation without a separate stock decrement; why: unique operation IDs and product row locks prevent double-counting and lost updates.
+- Manual stock changes go through the transactional record_stock_movement RPC and sales through record_sale (one client-generated sale UUID; it writes sale, lines, one sale movement per product and quantities in one transaction); a future offline queue replays the same UUID and never decrements stock separately; why: unique operation IDs and product row locks prevent double-counting and lost updates.
 - Products with stock or movement history are archived instead of deleted; why: retain an auditable stock ledger.
+- Sale prices and totals are computed in record_sale from the product row, never taken from the client; why: the till cannot be made to undercharge.

@@ -47,3 +47,4 @@ use the editor.
 - Manual stock changes go through the transactional record_stock_movement RPC and sales through record_sale (one client-generated sale UUID; it writes sale, lines, one sale movement per product and quantities in one transaction); a future offline queue replays the same UUID and never decrements stock separately; why: unique operation IDs and product row locks prevent double-counting and lost updates.
 - Products with stock or movement history are archived instead of deleted; why: retain an auditable stock ledger.
 - Sale prices and totals are computed in record_sale from the product row, never taken from the client; why: the till cannot be made to undercharge.
+- Merchants declare plan payments on /app/abonnement (mobile money methods only, one pending payment per shop by partial unique index) and read payment instructions only through the get_payment_info RPC; why: platform_settings stays admin-only and activation stays manual via review_payment.

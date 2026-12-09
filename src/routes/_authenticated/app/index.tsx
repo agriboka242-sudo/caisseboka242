@@ -30,7 +30,7 @@ function Dashboard() {
             <p className="font-semibold">Essai gratuit : {trialDaysLeft(shop.trial_ends_at)} jour(s) restant(s)</p>
             <p className="text-sm text-primary-foreground/70">Se termine le {formatDate(shop.trial_ends_at, shop.timezone)}</p>
           </div>
-          <Button asChild variant="secondary" className="col-span-2 sm:col-span-1"><Link to="/tarifs">Voir l'abonnement</Link></Button>
+          <Button asChild variant="secondary" className="col-span-2 sm:col-span-1"><Link to="/app/abonnement">Payer mon forfait</Link></Button>
         </div>
       )}
       {!shop && (

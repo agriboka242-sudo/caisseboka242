@@ -6,7 +6,7 @@
 - [x] Migrations SQL présentées et appliquées ; changements prêts à enregistrer.
 # Espace Super Admin
 - [x] 10 pages /admin, validation transactionnelle des paiements, journal d'audit, forfaits, paramètres.
-- [ ] Formulaire commerçant pour déclarer un paiement avec preuve (non demandé dans cette étape).
+- [x] Page Abonnement commerçant : choix du forfait, instructions, déclaration du paiement mobile money avec preuve, suivi.
 - [ ] Vérification réelle avec un compte Super Admin : aucun compte n'a encore ce rôle.
 
 # Produits, catégories et stocks
@@ -19,5 +19,5 @@
 # Caisse et ventes
 - [x] Caisse : panier, espèces ou mobile money noté à la main, vente et stock en une seule opération, anti-double décompte.
 - [x] Liste des ventes.
-- [ ] SasPay : en attente de l'usage voulu (caisse, abonnements ou les deux), de la clé API et du secret de webhook. Le fichier SKILL.md SasPay reçu sert de référence.
+- [ ] SasPay : non branché. Décision actuelle : paiement mobile money hors application, activation manuelle par le Super Admin. Question ouverte : encaissement automatique SasPay ou non.
 - [ ] Vérification réelle en session commerçant.

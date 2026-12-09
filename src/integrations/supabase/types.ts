@@ -551,6 +551,14 @@ export type Database = {
         Args: { full_name: string; phone?: string; shop_name: string }
         Returns: string
       }
+      get_payment_info: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          payment_instructions: string
+          support_email: string
+          support_phone: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

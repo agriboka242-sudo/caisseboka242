@@ -48,3 +48,5 @@ use the editor.
 - Products with stock or movement history are archived instead of deleted; why: retain an auditable stock ledger.
 - Sale prices and totals are computed in record_sale from the product row, never taken from the client; why: the till cannot be made to undercharge.
 - Merchants declare plan payments on /app/abonnement (mobile money methods only, one pending payment per shop by partial unique index) and read payment instructions only through the get_payment_info RPC; why: platform_settings stays admin-only and activation stays manual via review_payment.
+- Payment receipt is confirmed by the role-checked confirm_payment_received RPC; payment update triggers write recipient-only notifications in the same transaction, uniquely keyed by payment and event, and approval implicitly confirms receipt; why: declarations are not proof of receipt and retries must not duplicate notifications.
+- The merchant shell hosts one notification query, refreshed every 30 seconds while visible, with only read_at writable under recipient RLS; why: durable notifications remain private without adding realtime subscriptions or external email dependencies.

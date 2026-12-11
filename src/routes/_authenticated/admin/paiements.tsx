@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { CheckCircle2, FileText, XCircle } from "lucide-react";
+import { CheckCircle2, FileText, XCircle, BadgeCheck } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,18 @@ function Pending() {
   const qc = useQueryClient();
   const [decision, setDecision] = useState<Decision | null>(null);
   const [note, setNote] = useState("");
+  const [receipt, setReceipt] = useState<{ id: string; shop: string; amount: number } | null>(null);
   const pending = data.filter((p) => p.status === "pending");
+
+  const receive = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc("confirm_payment_received", { p_payment_id: id });
+      if (error) throw new Error("Confirmation de réception impossible. Réessayez.");
+    },
+    onSuccess: () => { toast.success("Réception confirmée, commerçant notifié. L'abonnement reste à valider."); setReceipt(null); },
+    onError: (error) => toast.error(error.message),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["admin"] }),
+  });
 
   const review = useMutation({
     mutationFn: async (d: Decision) => {
@@ -52,12 +63,14 @@ function Pending() {
                 <p className="truncate font-semibold">{p.shops?.name ?? "Boutique"}</p>
                 <p className="text-lg font-bold">{formatXOF(p.amount_xof)} <span className="text-sm font-normal text-muted-foreground">· {p.plans?.name}</span></p>
                 <p className="text-sm text-muted-foreground">{methodLabel[p.method]} · Réf. <span className="font-mono">{p.reference}</span> · {formatDate(p.created_at)}</p>
+                {p.received_at && <p className="mt-1 text-sm text-success">Réception confirmée le {formatDate(p.received_at)}</p>}
                 {p.plans && p.amount_xof < p.plans.price_xof && <p className="text-sm text-destructive">Montant inférieur au prix du forfait ({formatXOF(p.plans.price_xof)}).</p>}
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" size="sm" disabled={!p.proof_path} onClick={() => p.proof_path && openProof(p.proof_path).catch((e: Error) => toast.error(e.message))}>
                   <FileText /> {p.proof_path ? "Preuve" : "Sans preuve"}
                 </Button>
+                {!p.received_at && <Button variant="outline" size="sm" onClick={() => setReceipt({ id: p.id, shop: p.shops?.name ?? "", amount: p.amount_xof })}><BadgeCheck /> Confirmer la réception</Button>}
                 <Button size="sm" onClick={() => setDecision({ id: p.id, approve: true, shop: p.shops?.name ?? "", amount: p.amount_xof })}><CheckCircle2 /> Approuver</Button>
                 <Button size="sm" variant="destructive" onClick={() => setDecision({ id: p.id, approve: false, shop: p.shops?.name ?? "", amount: p.amount_xof })}><XCircle /> Rejeter</Button>
               </div>
@@ -65,6 +78,18 @@ function Pending() {
           ))}
         </div>
       )}
+      <AlertDialog open={!!receipt} onOpenChange={(value) => { if (!value && !receive.isPending) setReceipt(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirmer la réception du paiement ?</AlertDialogTitle>
+            <AlertDialogDescription>{receipt && `${receipt.shop} — ${formatXOF(receipt.amount)}. `}Confirmez uniquement après réception de l'argent. Le commerçant sera notifié, sans activation de son abonnement. Votre identité et la date seront enregistrées.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={receive.isPending}>Annuler</AlertDialogCancel>
+            <AlertDialogAction disabled={receive.isPending} onClick={(event) => { event.preventDefault(); if (receipt) receive.mutate(receipt.id); }}>{receive.isPending ? "Enregistrement…" : "Confirmer la réception"}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={!!decision} onOpenChange={(o) => { if (!o && !review.isPending) { setDecision(null); setNote(""); } }}>
         <AlertDialogContent>
           <AlertDialogHeader>

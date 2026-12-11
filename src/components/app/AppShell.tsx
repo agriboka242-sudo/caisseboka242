@@ -43,7 +43,7 @@ function Nav({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void 
   );
 }
 
-export function AppShell({ items, badge, userLabel, home, children }: { items: NavItem[]; badge: string; userLabel: string; home: "/app" | "/admin"; children: ReactNode }) {
+export function AppShell({ items, badge, userLabel, home, children, headerActions }: { items: NavItem[]; badge: string; userLabel: string; home: "/app" | "/admin"; children: ReactNode; headerActions?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -87,9 +87,10 @@ export function AppShell({ items, badge, userLabel, home, children }: { items: N
         </SheetContent>
       </Sheet>
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur lg:hidden">
-          <Button variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label="Ouvrir le menu"><Menu /></Button>
-          <Logo to={home} />
+        <header className={`sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur ${headerActions ? "" : "lg:hidden"}`}>
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Ouvrir le menu"><Menu /></Button>
+          <div className="lg:hidden"><Logo to={home} /></div>
+          <div className="ml-auto">{headerActions}</div>
         </header>
         <main className="mx-auto max-w-6xl p-4 md:p-8">{children}</main>
       </div>

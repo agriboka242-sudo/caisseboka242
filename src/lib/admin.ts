@@ -58,7 +58,7 @@ export const adminPaymentsQuery = queryOptions({
   queryFn: async () => {
     const { data, error } = await supabase
       .from("payments")
-      .select("id, shop_id, amount_xof, method, reference, proof_path, status, decided_by, decided_at, decision_note, created_at, shops(name), plans(name, price_xof)")
+      .select("id, shop_id, amount_xof, method, reference, proof_path, status, received_at, received_by, decided_by, decided_at, decision_note, created_at, shops(name), plans(name, price_xof)")
       .order("created_at", { ascending: false })
       .limit(1000);
     if (error) throw new Error("Impossible de charger les paiements.");

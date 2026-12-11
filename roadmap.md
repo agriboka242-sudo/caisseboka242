@@ -21,3 +21,9 @@
 - [x] Liste des ventes.
 - [ ] SasPay pour les forfaits : encaissement depuis l'application, puis activation manuelle par le Super Admin. Connexion sécurisée SasPay à autoriser avant le branchement et les tests.
 - [ ] Vérification réelle en session commerçant.
+
+# Notifications de forfait
+- [ ] Confirmation sécurisée de réception du paiement par le Super Admin, sans activation automatique.
+- [ ] Notifications persistantes : paiement reçu et abonnement activé, avec lecture réservée au destinataire.
+- [ ] Cloche commerçant, état lu/non lu et actualisation régulière.
+- [ ] Migration SQL présentée, tests des règles et vérification du parcours authentifié.

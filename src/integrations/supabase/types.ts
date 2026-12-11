@@ -75,6 +75,65 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          payment_id: string
+          read_at: string | null
+          recipient_id: string
+          shop_id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          kind: string
+          payment_id: string
+          read_at?: string | null
+          recipient_id: string
+          shop_id: string
+          title: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          payment_id?: string
+          read_at?: string | null
+          recipient_id?: string
+          shop_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount_xof: number
@@ -86,6 +145,8 @@ export type Database = {
           method: Database["public"]["Enums"]["payment_method"]
           plan_id: string
           proof_path: string | null
+          received_at: string | null
+          received_by: string | null
           reference: string
           shop_id: string
           status: Database["public"]["Enums"]["payment_status"]
@@ -102,6 +163,8 @@ export type Database = {
           method: Database["public"]["Enums"]["payment_method"]
           plan_id: string
           proof_path?: string | null
+          received_at?: string | null
+          received_by?: string | null
           reference: string
           shop_id: string
           status?: Database["public"]["Enums"]["payment_status"]
@@ -117,6 +180,8 @@ export type Database = {
           method?: Database["public"]["Enums"]["payment_method"]
           plan_id?: string
           proof_path?: string | null
+          received_at?: string | null
+          received_by?: string | null
           reference?: string
           shop_id?: string
           status?: Database["public"]["Enums"]["payment_status"]
@@ -547,6 +612,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      confirm_payment_received: {
+        Args: { p_payment_id: string }
+        Returns: string
+      }
       create_my_shop: {
         Args: { full_name: string; phone?: string; shop_name: string }
         Returns: string

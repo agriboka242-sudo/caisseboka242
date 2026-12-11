@@ -19,5 +19,5 @@
 # Caisse et ventes
 - [x] Caisse : panier, espèces ou mobile money noté à la main, vente et stock en une seule opération, anti-double décompte.
 - [x] Liste des ventes.
-- [ ] SasPay : non branché. Décision actuelle : paiement mobile money hors application, activation manuelle par le Super Admin. Question ouverte : encaissement automatique SasPay ou non.
+- [ ] SasPay pour les forfaits : encaissement depuis l'application, puis activation manuelle par le Super Admin. Connexion sécurisée SasPay à autoriser avant le branchement et les tests.
 - [ ] Vérification réelle en session commerçant.

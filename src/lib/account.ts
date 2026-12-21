@@ -10,6 +10,7 @@ export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 export interface Account {
   userId: string;
   email: string | null;
+  phone?: string | null;
   roles: AppRole[];
   profile: Profile | null;
   shop: Shop | null;
@@ -33,6 +34,7 @@ export const accountQueryOptions = () =>
       return {
         userId: user.id,
         email: user.email ?? null,
+        phone: user.phone ?? null,
         roles: (roles.data ?? []).map((r) => r.role),
         profile: profile.data,
         shop: shop.data,
@@ -40,7 +42,9 @@ export const accountQueryOptions = () =>
     },
   });
 
-export function homePathFor(account: Account | null): "/admin" | "/app" | "/configuration" | "/auth" | "/acces-refuse" {
+export function homePathFor(
+  account: Account | null,
+): "/admin" | "/app" | "/configuration" | "/auth" | "/acces-refuse" {
   return account?.roles.includes("super_admin") ? "/admin" : merchantDestination(account);
 }
 
@@ -51,7 +55,11 @@ export function trialDaysLeft(trialEndsAt: string, now: Date = new Date()): numb
 }
 
 export function formatXOF(amount: number): string {
-  return new Intl.NumberFormat("fr-CI", { style: "currency", currency: "XOF", maximumFractionDigits: 0 }).format(amount);
+  return new Intl.NumberFormat("fr-CI", {
+    style: "currency",
+    currency: "XOF",
+    maximumFractionDigits: 0,
+  }).format(amount);
 }
 
 export function formatDate(iso: string, timeZone = "Africa/Abidjan"): string {
@@ -61,6 +69,9 @@ export function formatDate(iso: string, timeZone = "Africa/Abidjan"): string {
 export function authErrorMessage(message: string): string {
   const m = message.toLowerCase();
   if (m.includes("invalid login")) return "E-mail ou mot de passe incorrect.";
+  if (m.includes("invalid phone") || m.includes("phone number"))
+    return "Numéro de téléphone ou mot de passe incorrect.";
+  if (m.includes("sms")) return "Envoi SMS impossible. Vérifiez la configuration du fournisseur.";
   if (m.includes("email not confirmed")) return "Confirmez d'abord votre e-mail via le lien reçu.";
   if (m.includes("already registered")) return "Un compte existe déjà avec cet e-mail.";
   if (m.includes("password")) return "Mot de passe invalide : 8 caractères minimum.";

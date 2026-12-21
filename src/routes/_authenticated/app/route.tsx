@@ -1,6 +1,22 @@
-import { createFileRoute, Outlet, redirect, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useRouter,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { LayoutDashboard, Package, Receipt, Settings, ShoppingCart, BarChart3, Tags, Boxes, CreditCard } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  Receipt,
+  Settings,
+  ShoppingCart,
+  BarChart3,
+  Tags,
+  Boxes,
+  CreditCard,
+} from "lucide-react";
 import { AppShell, type NavItem } from "@/components/app/AppShell";
 import { ErrorState, LoadingScreen } from "@/components/app/States";
 import { accountQueryOptions } from "@/lib/account";
@@ -34,7 +50,13 @@ export const Route = createFileRoute("/_authenticated/app")({
 function MerchantLayout() {
   const { data } = useSuspenseQuery(accountQueryOptions());
   return (
-    <AppShell items={items} badge={data?.shop?.name ?? "Espace commerçant"} userLabel={data?.email ?? ""} home="/app" headerActions={data ? <NotificationBell userId={data.userId} /> : null}>
+    <AppShell
+      items={items}
+      badge={data?.shop?.name ?? "Espace commerçant"}
+      userLabel={data?.email ?? data?.phone ?? ""}
+      home="/app"
+      headerActions={data ? <NotificationBell userId={data.userId} /> : null}
+    >
       <Outlet />
     </AppShell>
   );
@@ -44,7 +66,13 @@ function MerchantError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
     <div className="p-8">
-      <ErrorState message={error instanceof Error ? error.message : undefined} onRetry={() => { router.invalidate(); reset(); }} />
+      <ErrorState
+        message={error instanceof Error ? error.message : undefined}
+        onRetry={() => {
+          router.invalidate();
+          reset();
+        }}
+      />
     </div>
   );
 }

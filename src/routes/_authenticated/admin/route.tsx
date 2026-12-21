@@ -1,6 +1,23 @@
-import { createFileRoute, Outlet, redirect, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useRouter,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { LayoutDashboard, Store, CreditCard, Users, Clock, History, Package, BarChart3, ScrollText, Settings } from "lucide-react";
+import {
+  LayoutDashboard,
+  Store,
+  CreditCard,
+  Users,
+  Clock,
+  History,
+  Package,
+  BarChart3,
+  ScrollText,
+  Settings,
+} from "lucide-react";
 import { AppShell, type NavItem } from "@/components/app/AppShell";
 import { ErrorState, LoadingScreen } from "@/components/app/States";
 import { accountQueryOptions } from "@/lib/account";
@@ -31,7 +48,12 @@ export const Route = createFileRoute("/_authenticated/admin")({
 function AdminLayout() {
   const { data } = useSuspenseQuery(accountQueryOptions());
   return (
-    <AppShell items={items} badge="Super Admin" userLabel={data?.email ?? ""} home="/admin">
+    <AppShell
+      items={items}
+      badge="Super Admin"
+      userLabel={data?.email ?? data?.phone ?? ""}
+      home="/admin"
+    >
       <Outlet />
     </AppShell>
   );
@@ -41,7 +63,13 @@ function AdminError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
     <div className="p-8">
-      <ErrorState message={error instanceof Error ? error.message : undefined} onRetry={() => { router.invalidate(); reset(); }} />
+      <ErrorState
+        message={error instanceof Error ? error.message : undefined}
+        onRetry={() => {
+          router.invalidate();
+          reset();
+        }}
+      />
     </div>
   );
 }

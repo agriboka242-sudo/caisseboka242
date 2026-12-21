@@ -130,7 +130,7 @@ function AuthPage() {
             14 jours d'essai gratuit, sans engagement.
           </p>
         </div>
-        <p className="text-sm text-primary-foreground/50">Côte d'Ivoire · XOF · Français</p>
+        <p className="text-sm text-primary-foreground/50">XOF · Français</p>
       </div>
       <div className="flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-sm">

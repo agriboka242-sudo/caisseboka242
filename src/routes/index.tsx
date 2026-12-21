@@ -30,9 +30,6 @@ function Index() {
       <section className="bg-hero text-primary-foreground">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-[1.1fr_0.9fr] md:py-28">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/5 px-3 py-1 text-xs font-medium">
-              <span className="size-1.5 rounded-full bg-success" /> Lancement en Côte d'Ivoire
-            </span>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
               La caisse moderne des <span className="text-success">commerçants africains</span>.
             </h1>

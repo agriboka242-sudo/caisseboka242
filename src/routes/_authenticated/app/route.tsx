@@ -34,7 +34,7 @@ const items: NavItem[] = [
   { to: "/app/categories", label: "Catégories", icon: Tags },
   { to: "/app/stocks", label: "Stocks", icon: Boxes },
   { to: "/app/ventes", label: "Ventes", icon: Receipt },
-  { to: "/app", label: "Rapports", icon: BarChart3, soon: true },
+  { to: "/app/rapports", label: "Rapports", icon: BarChart3 },
   { to: "/app/abonnement", label: "Abonnement", icon: CreditCard },
   { to: "/app/parametres", label: "Paramètres", icon: Settings },
 ];

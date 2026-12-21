@@ -36,6 +36,7 @@ import { Route as AuthenticatedAppCaisseRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAppCategoriesRouteImport } from './routes/_authenticated/app/categories'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
 import { Route as AuthenticatedAppProduitsRouteImport } from './routes/_authenticated/app/produits'
+import { Route as AuthenticatedAppRapportsRouteImport } from './routes/_authenticated/app/rapports'
 import { Route as AuthenticatedAppVentesRouteImport } from './routes/_authenticated/app/ventes'
 import { Route as AuthenticatedAppStocksIndexRouteImport } from './routes/_authenticated/app/stocks/index'
 import { Route as AuthenticatedAppStocksHistoriqueRouteImport } from './routes/_authenticated/app/stocks/historique'
@@ -187,6 +188,12 @@ const AuthenticatedAppProduitsRoute =
     path: '/produits',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppRapportsRoute =
+  AuthenticatedAppRapportsRouteImport.update({
+    id: '/rapports',
+    path: '/rapports',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppVentesRoute = AuthenticatedAppVentesRouteImport.update({
   id: '/ventes',
   path: '/ventes',
@@ -230,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app/produits': typeof AuthenticatedAppProduitsRoute
+  '/app/rapports': typeof AuthenticatedAppRapportsRoute
   '/app/ventes': typeof AuthenticatedAppVentesRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -259,6 +267,7 @@ export interface FileRoutesByTo {
   '/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app/produits': typeof AuthenticatedAppProduitsRoute
+  '/app/rapports': typeof AuthenticatedAppRapportsRoute
   '/app/ventes': typeof AuthenticatedAppVentesRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -292,6 +301,7 @@ export interface FileRoutesById {
   '/_authenticated/app/categories': typeof AuthenticatedAppCategoriesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/app/produits': typeof AuthenticatedAppProduitsRoute
+  '/_authenticated/app/rapports': typeof AuthenticatedAppRapportsRoute
   '/_authenticated/app/ventes': typeof AuthenticatedAppVentesRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -325,6 +335,7 @@ export interface FileRouteTypes {
     | '/app/categories'
     | '/app/parametres'
     | '/app/produits'
+    | '/app/rapports'
     | '/app/ventes'
     | '/admin/'
     | '/app/'
@@ -354,6 +365,7 @@ export interface FileRouteTypes {
     | '/app/categories'
     | '/app/parametres'
     | '/app/produits'
+    | '/app/rapports'
     | '/app/ventes'
     | '/admin'
     | '/app'
@@ -386,6 +398,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/categories'
     | '/_authenticated/app/parametres'
     | '/_authenticated/app/produits'
+    | '/_authenticated/app/rapports'
     | '/_authenticated/app/ventes'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
@@ -595,6 +608,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppProduitsRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/rapports': {
+      id: '/_authenticated/app/rapports'
+      path: '/rapports'
+      fullPath: '/app/rapports'
+      preLoaderRoute: typeof AuthenticatedAppRapportsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/app/ventes': {
       id: '/_authenticated/app/ventes'
       path: '/ventes'
@@ -657,6 +677,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppCategoriesRoute: typeof AuthenticatedAppCategoriesRoute
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
   AuthenticatedAppProduitsRoute: typeof AuthenticatedAppProduitsRoute
+  AuthenticatedAppRapportsRoute: typeof AuthenticatedAppRapportsRoute
   AuthenticatedAppVentesRoute: typeof AuthenticatedAppVentesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
   AuthenticatedAppStocksHistoriqueRoute: typeof AuthenticatedAppStocksHistoriqueRoute
@@ -669,6 +690,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppCategoriesRoute: AuthenticatedAppCategoriesRoute,
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
   AuthenticatedAppProduitsRoute: AuthenticatedAppProduitsRoute,
+  AuthenticatedAppRapportsRoute: AuthenticatedAppRapportsRoute,
   AuthenticatedAppVentesRoute: AuthenticatedAppVentesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
   AuthenticatedAppStocksHistoriqueRoute: AuthenticatedAppStocksHistoriqueRoute,

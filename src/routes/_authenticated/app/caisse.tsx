@@ -26,7 +26,7 @@ import { privatePageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/_authenticated/app/caisse")({
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
   head: () =>
-    privatePageHead("Caisse — AFRICAPOS", "Enregistrez une vente et encaissez votre client."),
+    privatePageHead("Caisse — CaisseAfricaPOS", "Enregistrez une vente et encaissez votre client."),
   component: Checkout,
 });
 

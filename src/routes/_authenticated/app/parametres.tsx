@@ -12,7 +12,7 @@ import { accountQueryOptions } from "@/lib/account";
 import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/app/parametres")({
-  head: () => privatePageHead("Paramètres — AFRICAPOS", "Modifiez votre profil et les informations de votre boutique AFRICAPOS."),
+  head: () => privatePageHead("Paramètres — CaisseAfricaPOS", "Modifiez votre profil et les informations de votre boutique CaisseAfricaPOS."),
   component: Settings,
 });
 

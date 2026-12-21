@@ -17,7 +17,7 @@ import { privatePageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/_authenticated/app/produits")({
   validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "", category: typeof s["category"] === "string" ? s["category"] : "", archived: s["archived"] === true }),
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(productsQuery), context.queryClient.ensureQueryData(categoriesQuery)]),
-  head: () => privatePageHead("Produits — AFRICAPOS", "Gérez le catalogue de votre boutique, ses prix et ses stocks."),
+  head: () => privatePageHead("Produits — CaisseAfricaPOS", "Gérez le catalogue de votre boutique, ses prix et ses stocks."),
   component: Products,
 });
 function Photo({ product }: { product: Product }) {

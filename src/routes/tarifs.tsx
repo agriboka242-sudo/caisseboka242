@@ -6,12 +6,12 @@ import { PublicLayout } from "@/components/app/PublicLayout";
 export const Route = createFileRoute("/tarifs")({
   head: () => ({
     meta: [
-      { title: "Tarifs — AFRICAPOS" },
+      { title: "Tarifs — CaisseAfricaPOS" },
       {
         name: "description",
         content: "Un abonnement mensuel simple en XOF, avec 14 jours d'essai gratuit.",
       },
-      { property: "og:title", content: "Tarifs — AFRICAPOS" },
+      { property: "og:title", content: "Tarifs — CaisseAfricaPOS" },
       {
         property: "og:description",
         content: "Abonnement mensuel simple, 14 jours d'essai gratuit.",

@@ -10,7 +10,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin/commercants")({
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(adminProfilesQuery), context.queryClient.ensureQueryData(adminShopsQuery)]),
-  head: () => privatePageHead("Commerçants — Super Admin AFRICAPOS", "Comptes commerçants AFRICAPOS."),
+  head: () => privatePageHead("Commerçants — Super Admin CaisseAfricaPOS", "Comptes commerçants CaisseAfricaPOS."),
   component: Merchants,
 });
 

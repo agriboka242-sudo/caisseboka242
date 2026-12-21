@@ -20,13 +20,13 @@ export const Route = createFileRoute("/auth")({
     s["mode"] === "signup" ? { mode: "signup" } : {},
   head: () => ({
     meta: [
-      { title: "Connexion — AFRICAPOS" },
+      { title: "Connexion — CaisseAfricaPOS" },
       {
         name: "description",
-        content: "Connectez-vous ou créez votre boutique AFRICAPOS. Essai gratuit 14 jours.",
+        content: "Connectez-vous ou créez votre boutique CaisseAfricaPOS. Essai gratuit 14 jours.",
       },
-      { property: "og:title", content: "Connexion — AFRICAPOS" },
-      { property: "og:description", content: "Connectez-vous ou créez votre boutique AFRICAPOS." },
+      { property: "og:title", content: "Connexion — CaisseAfricaPOS" },
+      { property: "og:description", content: "Connectez-vous ou créez votre boutique CaisseAfricaPOS." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/configuration")({
   },
   head: () =>
     privatePageHead(
-      "Créer votre boutique — AFRICAPOS",
+      "Créer votre boutique — CaisseAfricaPOS",
       "Configurez votre boutique et démarrez votre essai gratuit de 14 jours.",
     ),
   component: SetupShop,
@@ -99,7 +99,7 @@ function SetupShop() {
         </div>
         <Store className="mb-4 size-9 text-success" />
         <h1 className="text-2xl font-bold">
-          {step === 1 ? "Bienvenue sur AFRICAPOS" : "Créons votre boutique"}
+          {step === 1 ? "Bienvenue sur CaisseAfricaPOS" : "Créons votre boutique"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {step === 1

@@ -13,10 +13,10 @@ import { Logo } from "@/components/app/Logo";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Nouveau mot de passe — AFRICAPOS" },
-      { name: "description", content: "Choisissez un nouveau mot de passe AFRICAPOS." },
+      { title: "Nouveau mot de passe — CaisseAfricaPOS" },
+      { name: "description", content: "Choisissez un nouveau mot de passe CaisseAfricaPOS." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Nouveau mot de passe — AFRICAPOS" },
+      { property: "og:title", content: "Nouveau mot de passe — CaisseAfricaPOS" },
       { property: "og:description", content: "Choisissez un nouveau mot de passe." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

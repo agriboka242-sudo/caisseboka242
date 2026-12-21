@@ -21,7 +21,7 @@ const entityLabel: Record<string, string> = { payments: "Paiement", plans: "Forf
 
 export const Route = createFileRoute("/_authenticated/admin/audit")({
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(auditQuery), context.queryClient.ensureQueryData(adminProfilesQuery)]),
-  head: () => privatePageHead("Journaux d'audit — Super Admin AFRICAPOS", "Actions sensibles effectuées sur la plateforme."),
+  head: () => privatePageHead("Journaux d'audit — Super Admin CaisseAfricaPOS", "Actions sensibles effectuées sur la plateforme."),
   component: Audit,
 });
 

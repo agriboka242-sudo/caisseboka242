@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/app/rapports")({
   loader: ({ context }) => context.queryClient.ensureQueryData(reportQuery(30)),
   head: () =>
     privatePageHead(
-      "Rapports — AFRICAPOS",
+      "Rapports — CaisseAfricaPOS",
       "Analysez les ventes, produits et moyens de paiement de votre boutique.",
     ),
   component: Reports,

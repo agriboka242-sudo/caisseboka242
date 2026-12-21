@@ -13,7 +13,7 @@ import { privatePageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/_authenticated/app/stocks/")({
   validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "", level: typeof s["level"] === "string" ? s["level"] : "all" }),
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
-  head: () => privatePageHead("Stocks — AFRICAPOS", "Suivez les quantités, les ruptures et les inventaires de votre boutique."),
+  head: () => privatePageHead("Stocks — CaisseAfricaPOS", "Suivez les quantités, les ruptures et les inventaires de votre boutique."),
   component: Stocks,
 });
 function Stocks() {

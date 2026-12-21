@@ -48,7 +48,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             <Link to="/tarifs">Tarifs</Link>
             <Link to="/auth">Connexion</Link>
           </div>
-          <p>© {new Date().getFullYear()} AFRICAPOS · Abidjan, Côte d'Ivoire</p>
+          <p>© {new Date().getFullYear()} CaisseAfricaPOS · Abidjan, Côte d'Ivoire</p>
         </div>
       </footer>
     </div>

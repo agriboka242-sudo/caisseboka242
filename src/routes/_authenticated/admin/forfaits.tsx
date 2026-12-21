@@ -15,7 +15,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin/forfaits")({
   loader: ({ context }) => context.queryClient.ensureQueryData(adminPlansQuery),
-  head: () => privatePageHead("Forfaits — Super Admin AFRICAPOS", "Gérez les forfaits d'abonnement."),
+  head: () => privatePageHead("Forfaits — Super Admin CaisseAfricaPOS", "Gérez les forfaits d'abonnement."),
   component: Plans,
 });
 

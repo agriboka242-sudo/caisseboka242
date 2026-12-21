@@ -10,7 +10,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/app/ventes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(salesQuery),
-  head: () => privatePageHead("Ventes — AFRICAPOS", "Consultez les ventes enregistrées à la caisse."),
+  head: () => privatePageHead("Ventes — CaisseAfricaPOS", "Consultez les ventes enregistrées à la caisse."),
   component: Sales,
 });
 

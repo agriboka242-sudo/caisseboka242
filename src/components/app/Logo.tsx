@@ -16,7 +16,7 @@ export function Logo({ to = "/", inverted = false }: { to?: "/" | "/app" | "/adm
     <Link to={to} className="flex items-center gap-2">
       <LogoMark inverted={inverted} />
       <span className={cn("text-lg font-extrabold tracking-tight", inverted ? "text-sidebar-accent-foreground" : "text-primary")}>
-        AFRICA<span className="text-success">POS</span>
+        Caisse<span className="text-success">AfricaPOS</span>
       </span>
     </Link>
   );

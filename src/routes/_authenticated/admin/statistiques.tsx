@@ -8,7 +8,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin/statistiques")({
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(adminShopsQuery), context.queryClient.ensureQueryData(adminPaymentsQuery)]),
-  head: () => privatePageHead("Statistiques — Super Admin AFRICAPOS", "Statistiques de la plateforme."),
+  head: () => privatePageHead("Statistiques — Super Admin CaisseAfricaPOS", "Statistiques de la plateforme."),
   component: Stats,
 });
 

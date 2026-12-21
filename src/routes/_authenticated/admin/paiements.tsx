@@ -14,7 +14,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin/paiements")({
   loader: ({ context }) => context.queryClient.ensureQueryData(adminPaymentsQuery),
-  head: () => privatePageHead("Paiements à vérifier — Super Admin AFRICAPOS", "Validez ou rejetez les paiements déclarés."),
+  head: () => privatePageHead("Paiements à vérifier — Super Admin CaisseAfricaPOS", "Validez ou rejetez les paiements déclarés."),
   component: Pending,
 });
 

@@ -6,9 +6,9 @@ import { PublicLayout } from "@/components/app/PublicLayout";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AFRICAPOS — La caisse des commerçants d'Afrique francophone" },
+      { title: "CaisseAfricaPOS — La caisse des commerçants d'Afrique francophone" },
       { name: "description", content: "Encaissez, suivez votre stock et pilotez votre boutique en XOF. Essai gratuit de 14 jours, sans engagement." },
-      { property: "og:title", content: "AFRICAPOS — La caisse des commerçants d'Afrique francophone" },
+      { property: "og:title", content: "CaisseAfricaPOS — La caisse des commerçants d'Afrique francophone" },
       { property: "og:description", content: "Encaissez, suivez votre stock et pilotez votre boutique. Essai gratuit 14 jours." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,7 +34,7 @@ function Index() {
               La caisse moderne des <span className="text-success">commerçants africains</span>.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-primary-foreground/75">
-              AFRICAPOS réunit encaissement, stock et suivi des ventes dans un seul outil simple, en français et en XOF.
+              CaisseAfricaPOS réunit encaissement, stock et suivi des ventes dans un seul outil simple, en français et en XOF.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-12 bg-success px-6 text-success-foreground hover:bg-success/90">

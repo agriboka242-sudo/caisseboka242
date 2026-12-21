@@ -7,7 +7,7 @@ import { privatePageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/_authenticated/app/stocks/historique")({
   validateSearch: (s: Record<string, unknown>) => ({ product: typeof s["product"] === "string" ? s["product"] : "" }),
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(movementsQuery), context.queryClient.ensureQueryData(productsQuery)]),
-  head: () => privatePageHead("Mouvements de stock — AFRICAPOS", "Consultez les mouvements enregistrés pour votre boutique."),
+  head: () => privatePageHead("Mouvements de stock — CaisseAfricaPOS", "Consultez les mouvements enregistrés pour votre boutique."),
   component: MovementHistory,
 });
 function MovementHistory() {

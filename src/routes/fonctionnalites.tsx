@@ -6,9 +6,9 @@ import { PublicLayout } from "@/components/app/PublicLayout";
 export const Route = createFileRoute("/fonctionnalites")({
   head: () => ({
     meta: [
-      { title: "Fonctionnalités — AFRICAPOS" },
-      { name: "description", content: "Caisse, stock, rapports et paiements locaux : découvrez ce que AFRICAPOS apporte à votre commerce." },
-      { property: "og:title", content: "Fonctionnalités — AFRICAPOS" },
+      { title: "Fonctionnalités — CaisseAfricaPOS" },
+      { name: "description", content: "Caisse, stock, rapports et paiements locaux : découvrez ce que CaisseAfricaPOS apporte à votre commerce." },
+      { property: "og:title", content: "Fonctionnalités — CaisseAfricaPOS" },
       { property: "og:description", content: "Caisse, stock, rapports et paiements locaux pour votre commerce." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -42,7 +42,7 @@ export const Route = createFileRoute("/_authenticated/app/abonnement")({
     ]);
   },
   head: () =>
-    privatePageHead("Abonnement — AFRICAPOS", "Payez votre forfait AFRICAPOS par mobile money."),
+    privatePageHead("Abonnement — CaisseAfricaPOS", "Payez votre forfait CaisseAfricaPOS par mobile money."),
   component: Subscription,
 });
 
@@ -99,7 +99,7 @@ function SubscriptionFor({ shop }: { shop: Shop }) {
       });
     },
     onSuccess: () => {
-      toast.success("Paiement déclaré. Il sera vérifié par l'équipe AFRICAPOS.");
+      toast.success("Paiement déclaré. Il sera vérifié par l'équipe CaisseAfricaPOS.");
       setReference("");
       setAmount("");
       setProof(null);
@@ -212,7 +212,7 @@ function SubscriptionFor({ shop }: { shop: Shop }) {
             ) : (
               <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground">
                 Les instructions de paiement ne sont pas encore renseignées. Contactez l'équipe
-                AFRICAPOS avant d'envoyer de l'argent.
+                CaisseAfricaPOS avant d'envoyer de l'argent.
               </p>
             )}
             {(info?.support_phone || info?.support_email) && (

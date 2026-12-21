@@ -1,10 +1,10 @@
 # Caisseboka242
 
-PROMPT 1 – INITIALISATION AFRICAPOS
+PROMPT 1 – INITIALISATION CAISSEAFRICAPOS
 
-Construis la fondation technique de mon SaaS AFRICAPOS.
+Construis la fondation technique de mon SaaS CaisseAfricaPOS.
 
-AFRICAPOS est une solution africaine de point de vente destinée aux commerçants d'Afrique francophone.
+CaisseAfricaPOS est une solution africaine de point de vente destinée aux commerçants d'Afrique francophone.
 
 Marché initial : Côte d'Ivoire.
 Devise par défaut : XOF.

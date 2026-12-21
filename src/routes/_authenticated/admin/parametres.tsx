@@ -21,7 +21,7 @@ const settingsQuery = queryOptions({
 
 export const Route = createFileRoute("/_authenticated/admin/parametres")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => privatePageHead("Paramètres — Super Admin AFRICAPOS", "Paramètres de la plateforme."),
+  head: () => privatePageHead("Paramètres — Super Admin CaisseAfricaPOS", "Paramètres de la plateforme."),
   component: Settings,
 });
 

@@ -8,7 +8,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(adminShopsQuery), context.queryClient.ensureQueryData(adminPaymentsQuery)]),
-  head: () => privatePageHead("Dashboard — Super Admin AFRICAPOS", "Vue d'ensemble de la plateforme AFRICAPOS."),
+  head: () => privatePageHead("Dashboard — Super Admin CaisseAfricaPOS", "Vue d'ensemble de la plateforme CaisseAfricaPOS."),
   component: AdminHome,
 });
 

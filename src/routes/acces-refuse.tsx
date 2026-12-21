@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/acces-refuse")({
   head: () => ({
     meta: [
-      { title: "Accès refusé — AFRICAPOS" },
+      { title: "Accès refusé — CaisseAfricaPOS" },
       { name: "description", content: "Vous n'avez pas accès à cette page." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Accès refusé — AFRICAPOS" },
+      { property: "og:title", content: "Accès refusé — CaisseAfricaPOS" },
       { property: "og:description", content: "Vous n'avez pas accès à cette page." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

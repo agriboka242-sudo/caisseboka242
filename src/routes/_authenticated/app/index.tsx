@@ -25,8 +25,8 @@ export const Route = createFileRoute("/_authenticated/app/")({
     ]),
   head: () =>
     privatePageHead(
-      "Tableau de bord — AFRICAPOS",
-      "Suivez l'activité et l'abonnement de votre boutique AFRICAPOS.",
+      "Tableau de bord — CaisseAfricaPOS",
+      "Suivez l'activité et l'abonnement de votre boutique CaisseAfricaPOS.",
     ),
   component: Dashboard,
 });
@@ -96,7 +96,7 @@ function Dashboard() {
       {!shop && (
         <EmptyState
           title="Aucune boutique liée à ce compte"
-          description="Votre boutique n'a pas été trouvée. Contactez l'équipe AFRICAPOS."
+          description="Votre boutique n'a pas été trouvée. Contactez l'équipe CaisseAfricaPOS."
         />
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

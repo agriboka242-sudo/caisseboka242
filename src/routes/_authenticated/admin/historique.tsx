@@ -12,7 +12,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin/historique")({
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(adminPaymentsQuery), context.queryClient.ensureQueryData(adminProfilesQuery)]),
-  head: () => privatePageHead("Historique des paiements — Super Admin AFRICAPOS", "Tous les paiements et décisions."),
+  head: () => privatePageHead("Historique des paiements — Super Admin CaisseAfricaPOS", "Tous les paiements et décisions."),
   component: HistoryPage,
 });
 

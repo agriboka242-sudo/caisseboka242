@@ -14,7 +14,7 @@ import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/app/categories")({
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(categoriesQuery), context.queryClient.ensureQueryData(productsQuery)]),
-  head: () => privatePageHead("Catégories — AFRICAPOS", "Organisez vos produits."),
+  head: () => privatePageHead("Catégories — CaisseAfricaPOS", "Organisez vos produits."),
   component: Categories,
 });
 

@@ -21,7 +21,11 @@ import { AppShell, type NavItem } from "@/components/app/AppShell";
 import { ErrorState, LoadingScreen } from "@/components/app/States";
 import { accountQueryOptions } from "@/lib/account";
 import { merchantDestination } from "@/lib/onboarding";
+import { hasBillingAccess } from "@/lib/admin";
 import { NotificationBell } from "@/components/app/NotificationBell";
+
+import { useEffect } from "react";
+import { useNavigate } from "@tanstack/react-router";
 
 const items: NavItem[] = [
   { to: "/app", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
@@ -36,10 +40,17 @@ const items: NavItem[] = [
 ];
 
 export const Route = createFileRoute("/_authenticated/app")({
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async ({ context, location }) => {
     const account = await context.queryClient.ensureQueryData(accountQueryOptions());
     const destination = merchantDestination(account);
     if (destination !== "/app") throw redirect({ to: destination });
+    if (
+      account?.shop &&
+      !hasBillingAccess(account.shop) &&
+      location.pathname !== "/app/abonnement"
+    ) {
+      throw redirect({ to: "/app/abonnement" });
+    }
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQueryOptions()),
   pendingComponent: () => <LoadingScreen />,
@@ -49,13 +60,33 @@ export const Route = createFileRoute("/_authenticated/app")({
 
 function MerchantLayout() {
   const { data } = useSuspenseQuery(accountQueryOptions());
+  const navigate = useNavigate();
+  const billingAccess = data?.shop ? hasBillingAccess(data.shop) : false;
+  const visibleItems = billingAccess
+    ? items
+    : items.filter((item) => item.to === "/app/abonnement");
+
+  useEffect(() => {
+    if (!data?.shop) return;
+    const enforceBillingAccess = () => {
+      if (!hasBillingAccess(data.shop) && window.location.pathname !== "/app/abonnement") {
+        void navigate({ to: "/app/abonnement", replace: true });
+      }
+    };
+    enforceBillingAccess();
+    const interval = window.setInterval(() => {
+      enforceBillingAccess();
+    }, 30_000);
+    return () => window.clearInterval(interval);
+  }, [data?.shop, navigate]);
+
   return (
     <AppShell
-      items={items}
+      items={visibleItems}
       badge={data?.shop?.name ?? "Espace commerçant"}
       userLabel={data?.email ?? data?.phone ?? ""}
       home="/app"
-      headerActions={data ? <NotificationBell userId={data.userId} /> : null}
+      headerActions={data && billingAccess ? <NotificationBell userId={data.userId} /> : null}
     >
       <Outlet />
     </AppShell>

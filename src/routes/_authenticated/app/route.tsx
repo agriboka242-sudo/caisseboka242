@@ -69,7 +69,10 @@ function MerchantLayout() {
   useEffect(() => {
     if (!data?.shop) return;
     const enforceBillingAccess = () => {
-      if (!hasBillingAccess(data.shop) && window.location.pathname !== "/app/abonnement") {
+      if (
+        !hasBillingAccess(data.shop) &&
+        window.location.pathname !== `${import.meta.env.BASE_URL}app/abonnement`
+      ) {
         void navigate({ to: "/app/abonnement", replace: true });
       }
     };

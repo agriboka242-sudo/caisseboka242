@@ -1,12 +1,10 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { Check, ChevronLeft, ChevronRight, Loader2, LogOut, Store } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { accountQueryOptions, homePathFor } from "@/lib/account";
 import { shopSetupSchema } from "@/lib/onboarding";
-import { createShop } from "@/lib/shop.functions";
 import { privatePageHead } from "@/lib/page-head";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +31,6 @@ function SetupShop() {
   const { data: account } = useSuspenseQuery(accountQueryOptions());
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const saveShop = useServerFn(createShop);
   const [step, setStep] = useState(1);
   const [values, setValues] = useState({
     full_name: account?.profile?.full_name ?? "",
@@ -57,7 +54,19 @@ function SetupShop() {
     }
     setPending(true);
     try {
-      await saveShop({ data: parsed.data });
+      const { error: rpcError } = await supabase.rpc("create_my_shop", {
+        shop_name: parsed.data.shop_name,
+        full_name: parsed.data.full_name,
+        phone: parsed.data.phone,
+      });
+      if (rpcError) {
+        if (rpcError.code === "23505" || rpcError.message.includes("déjà une boutique")) {
+          throw new Error(
+            "Votre compte possède déjà une boutique. Revenez à votre tableau de bord.",
+          );
+        }
+        throw new Error("Impossible de créer votre boutique. Réessayez.");
+      }
       await qc.invalidateQueries({ queryKey: ["account"] });
       await navigate({ to: "/app", replace: true });
     } catch (err) {

@@ -84,7 +84,10 @@ function AuthPage() {
           ? await supabase.auth.signUp({
               email,
               password,
-              options: { emailRedirectTo: window.location.origin, data: signUpOptions.data },
+              options: {
+                emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
+                data: signUpOptions.data,
+              },
             })
           : await supabase.auth.signUp({
               phone: phone!,

@@ -30,7 +30,9 @@ function Forgot() {
     setPending(true);
     setError(null);
     const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}reset-password`,
+    });
     setPending(false);
     if (error) setError("Envoi impossible. Réessayez dans quelques minutes.");
     else setSent(true);

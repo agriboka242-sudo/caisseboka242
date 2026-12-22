@@ -12,7 +12,9 @@ export function SocialButtons() {
   const [busy, setBusy] = useState<string | null>(null);
   async function go(provider: "google" | "lovable") {
     setBusy(provider);
-    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
+    const result = await lovable.auth.signInWithOAuth(provider, {
+      redirect_uri: `${window.location.origin}${import.meta.env.BASE_URL}auth`,
+    });
     if (result.error) {
       toast.error("Connexion impossible. Réessayez.");
       setBusy(null);

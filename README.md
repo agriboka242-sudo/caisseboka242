@@ -69,3 +69,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to GitHub Pages
+
+The `main` branch deploys automatically through `.github/workflows/deploy-pages.yml`.
+In the repository settings, enable **Pages → Build and deployment → GitHub Actions** and add
+the `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` repository Actions secrets.
+Then allow the deployed `https://<owner>.github.io/<repository>/` URL in Supabase's
+authentication site and redirect URL settings.

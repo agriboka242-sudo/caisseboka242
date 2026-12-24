@@ -34,7 +34,7 @@ function Index() {
               La caisse moderne des <span className="text-success">commerçants africains</span>.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-primary-foreground/75">
-              CaisseAfricaPOS réunit encaissement, stock et suivi des ventes dans un seul outil simple, en français et en XOF.
+              CaisseAfricaPOS réunit encaissement, gestion du stock et suivi des ventes dans un seul outil simple.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-12 bg-success px-6 text-success-foreground hover:bg-success/90">

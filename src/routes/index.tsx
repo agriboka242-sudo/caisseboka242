@@ -26,7 +26,7 @@ const pillars = [
 
 function Index() {
   return (
-    <PublicLayout>
+    <PublicLayout showLocation={false}>
       <section className="bg-hero text-primary-foreground">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-[1.1fr_0.9fr] md:py-28">
           <div>

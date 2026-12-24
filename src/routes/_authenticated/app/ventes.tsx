@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Receipt, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,9 +15,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { EmptyState, PageHeader } from "@/components/app/States";
-import { formatXOF } from "@/lib/account";
+import { accountQueryOptions, formatXOF } from "@/lib/account";
 import { formatQty } from "@/lib/inventory";
-import { deleteSale, PAYMENT_LABELS, salesQuery, type PaymentMethod, type Sale } from "@/lib/sales";
+import { deleteSale, PAYMENT_LABELS, salesQuery, type PaymentMethod, type Sale, type SaleOperation } from "@/lib/sales";
+import { pendingOfflineOperations, type OfflineOperation } from "@/lib/offline";
 import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/app/ventes")({
@@ -29,8 +30,24 @@ export const Route = createFileRoute("/_authenticated/app/ventes")({
 
 function Sales() {
   const { data } = useSuspenseQuery(salesQuery);
+  const { data: account } = useSuspenseQuery(accountQueryOptions());
   const qc = useQueryClient();
   const [toDelete, setToDelete] = useState<Sale | null>(null);
+  const [pendingSales, setPendingSales] = useState<OfflineOperation[]>([]);
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      const operations = account ? await pendingOfflineOperations(account.userId) : [];
+      if (active) setPendingSales(operations.filter((operation) => operation.kind === "sale"));
+    };
+    const onQueueChange = () => { void refresh(); };
+    void refresh();
+    window.addEventListener("offline-queue-updated", onQueueChange);
+    return () => {
+      active = false;
+      window.removeEventListener("offline-queue-updated", onQueueChange);
+    };
+  }, [account?.userId]);
   const remove = useMutation({
     mutationFn: (sale: Sale) => deleteSale(sale.id),
     onSuccess: () => {
@@ -59,6 +76,27 @@ function Sales() {
           </Button>
         }
       />
+      {pendingSales.length > 0 && (
+        <section className="mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
+          <h2 className="font-semibold">Ventes en attente de synchronisation</h2>
+          <p className="mt-1 text-sm">Ces ventes sont enregistrées sur cet appareil et ne sont pas encore confirmées dans Supabase.</p>
+          <ul className="mt-3 divide-y divide-amber-200">
+            {pendingSales.map((entry) => {
+              const op = entry.payload as SaleOperation;
+              const total = op.lines.reduce(
+                (sum, line) => sum + Math.round(line.quantity * (op.unitPrices[line.productId] ?? 0)),
+                0,
+              );
+              return (
+                <li key={entry.id} className="flex justify-between gap-4 py-2 text-sm">
+                  <span>{fmt.format(new Date(op.soldAt))}</span>
+                  <strong>{formatXOF(total)}</strong>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {data.length === 0 ? (
         <EmptyState
           icon={<Receipt className="size-6" />}

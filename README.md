@@ -51,6 +51,14 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://caisseboka242.lovable.app
 
+## Utilisation hors ligne
+
+L’application peut être installée depuis le navigateur et conserve le shell, les ressources et les dernières données consultées sur cet appareil. Ouvrez en ligne les pages dont vous aurez besoin avant de perdre la connexion.
+
+La caisse met en attente les ventes et les mouvements de stock dans une file locale, puis les synchronise au retour du réseau. Chaque opération conserve son identifiant unique afin qu’une nouvelle tentative ne la duplique pas. Une vente reste en attente si le prix ou la disponibilité du produit a changé; vérifiez-la avant de la ressaisir.
+
+Les autres modifications, notamment la gestion des produits, les paiements et les actions Super Admin, nécessitent encore une connexion. Les données hors ligne sont stockées dans le navigateur de l’appareil.
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2a835377-2e6e-486a-bf18-6a93813a5813).

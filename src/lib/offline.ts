@@ -25,7 +25,7 @@ export function isOfflineFailure(error?: unknown): boolean {
 }
 
 let database: Promise<IDBDatabase> | null = null;
-const boundClients = new WeakSet<QueryClient>();
+const boundClients = new WeakMap<QueryClient, { key: string; timer?: ReturnType<typeof setTimeout>; state: DehydratedState }>();
 
 function openDatabase(): Promise<IDBDatabase> {
   if (typeof indexedDB === "undefined") return Promise.reject(new Error("Stockage hors ligne indisponible."));
@@ -79,15 +79,21 @@ export async function writeOfflineSnapshot(key: string, value: unknown): Promise
 export async function restoreOfflineQueryCache(queryClient: QueryClient, userId: string): Promise<void> {
   const key = `query-cache:${userId}`;
   const saved = await readOfflineSnapshot<DehydratedState>(key);
+  const binding = boundClients.get(queryClient);
+  if (binding) {
+    binding.key = key;
+    if (saved) hydrate(queryClient, saved);
+    binding.state = dehydrate(queryClient);
+    return;
+  }
   if (saved) hydrate(queryClient, saved);
-  if (boundClients.has(queryClient)) return;
-  boundClients.add(queryClient);
-
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const nextBinding = { key, state: dehydrate(queryClient) };
+  boundClients.set(queryClient, nextBinding);
   queryClient.getQueryCache().subscribe(() => {
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(() => {
-      void writeOfflineSnapshot(key, dehydrate(queryClient));
+    nextBinding.state = dehydrate(queryClient);
+    if (nextBinding.timer) clearTimeout(nextBinding.timer);
+    nextBinding.timer = setTimeout(() => {
+      void writeOfflineSnapshot(nextBinding.key, nextBinding.state);
     }, 350);
   });
 }

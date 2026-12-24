@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { WifiOff } from "lucide-react";
+import { Wifi, WifiOff } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { pendingOfflineOperations } from "@/lib/offline";
 import { syncOfflineOperations } from "@/lib/offline-sync";
@@ -47,12 +47,11 @@ export function OfflineStatus() {
 
   if (online && pending === 0) return null;
   return (
-    <div role="status" className={online
-      ? "flex items-center justify-center gap-2 bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950"
-      : "flex items-center justify-center gap-2 bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950"
-    }>
-      <WifiOff aria-hidden="true" className="size-4 shrink-0" />
-      {!online ? "Hors ligne · les opérations sont enregistrées sur cet appareil." : `${pending} opération(s) en attente de synchronisation.`}
+    <div role="status" className="flex items-center justify-center gap-2 bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950">
+      {online ? <Wifi aria-hidden="true" className="size-4 shrink-0" /> : <WifiOff aria-hidden="true" className="size-4 shrink-0" />}
+      {!online
+        ? "Hors ligne · pages consultées disponibles; ventes et mouvements mis en attente."
+        : `${pending} opération(s) en attente de synchronisation.`}
       {syncError && <span className="ml-1">{syncError}</span>}
     </div>
   );

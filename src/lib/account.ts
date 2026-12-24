@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { merchantDestination } from "@/lib/onboarding";
+import { readOfflineSnapshot, writeOfflineSnapshot } from "@/lib/offline";
 
 export type AppRole = Database["public"]["Enums"]["app_role"];
 export type Shop = Database["public"]["Tables"]["shops"]["Row"];
@@ -22,7 +23,13 @@ export const accountQueryOptions = () =>
     queryKey: ["account"],
     queryFn: async (): Promise<Account | null> => {
       const { data: userData, error: userError } = await supabase.auth.getUser();
-      if (userError || !userData.user) return null;
+      if (userError || !userData.user) {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const sessionUser = sessionData.session?.user;
+        return sessionUser
+          ? await readOfflineSnapshot<Account>(`account:${sessionUser.id}`)
+          : null;
+      }
       const user = userData.user;
       const [roles, profile, shop] = await Promise.all([
         supabase.from("user_roles").select("role").eq("user_id", user.id),
@@ -31,7 +38,7 @@ export const accountQueryOptions = () =>
       ]);
       const err = roles.error ?? profile.error ?? shop.error;
       if (err) throw new Error("Impossible de charger votre compte. Vérifiez votre connexion.");
-      return {
+      const account: Account = {
         userId: user.id,
         email: user.email ?? null,
         phone: user.phone ?? null,
@@ -39,6 +46,8 @@ export const accountQueryOptions = () =>
         profile: profile.data,
         shop: shop.data,
       };
+      await writeOfflineSnapshot(`account:${user.id}`, account);
+      return account;
     },
   });
 

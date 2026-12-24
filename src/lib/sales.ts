@@ -6,6 +6,7 @@ import { enqueueOfflineOperation, isOfflineFailure } from "@/lib/offline";
 
 export type Sale = Database["public"]["Tables"]["sales"]["Row"];
 export type SaleItem = Database["public"]["Tables"]["sale_items"]["Row"];
+export type SaleWithItems = Sale & { sale_items: SaleItem[] };
 export type PaymentMethod = "especes" | "mobile_money";
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
   especes: "Espèces",
@@ -119,14 +120,16 @@ export async function deleteSale(saleId: string) {
 
 export const salesQuery = queryOptions({
   queryKey: ["sales", "list"],
-  queryFn: async () => {
+  queryFn: async ({ client }) => {
+    const cached = () => client.getQueryData<SaleWithItems[]>(["sales", "list"]) ?? [];
+    if (typeof navigator !== "undefined" && !navigator.onLine) return cached();
     const { data, error } = await supabase
       .from("sales")
       .select("*, sale_items(*)")
       .order("sold_at", { ascending: false })
       .limit(200);
     if (error) {
-      if (isOfflineFailure(error)) return [];
+      if (isOfflineFailure(error)) return cached();
       throw new Error("Impossible de charger les ventes.");
     }
     return data;

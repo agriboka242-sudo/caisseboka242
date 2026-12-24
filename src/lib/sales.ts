@@ -82,7 +82,7 @@ export async function applySaleOperation(op: SaleOperation, userId: string) {
     await enqueueOfflineOperation(userId, "sale", op.saleId, op);
     return { sale_id: op.saleId, total_xof: 0, duplicate: false, queued: true };
   };
-  if (isOfflineFailure(error)) return queue();
+  if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
 
   const request = supabase.rpc("record_sale", {
     p_sale_id: op.saleId,
@@ -98,7 +98,7 @@ export async function applySaleOperation(op: SaleOperation, userId: string) {
   if (!result) return queue();
   const { data, error } = result;
   if (error) {
-    if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
+    if (isOfflineFailure(error)) return queue();
     throw new Error(saleMessage(error.message));
   }
   return { ...(data as { sale_id: string; total_xof: number; duplicate: boolean }), queued: false };

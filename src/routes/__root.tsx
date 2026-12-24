@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { OfflineStatus } from "@/components/app/OfflineStatus";
 
 function NotFoundComponent() {
   return (
@@ -128,6 +129,13 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
+    if ("serviceWorker" in navigator && !import.meta.env.DEV) {
+      void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
+        scope: import.meta.env.BASE_URL,
+      }).catch((error: unknown) => console.warn("Mode hors ligne indisponible.", error));
+    }
+    const onOfflineSyncComplete = () => { void queryClient.invalidateQueries(); };
+    window.addEventListener("offline-sync-complete", onOfflineSyncComplete);
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY" && session) {
         window.sessionStorage.setItem("africapos-recovery-user", session.user.id);
@@ -141,11 +149,15 @@ function RootComponent() {
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
     });
-    return () => data.subscription.unsubscribe();
+    return () => {
+      window.removeEventListener("offline-sync-complete", onOfflineSyncComplete);
+      data.subscription.unsubscribe();
+    };
   }, [queryClient, router]);
 
   return (
     <QueryClientProvider client={queryClient}>
+      <OfflineStatus />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster richColors position="top-center" />

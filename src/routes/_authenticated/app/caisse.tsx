@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EmptyState, PageHeader } from "@/components/app/States";
-import { formatXOF } from "@/lib/account";
+import { accountQueryOptions, formatXOF } from "@/lib/account";
 import { formatQty, photoUrl, productsQuery, unitLabel, type Product } from "@/lib/inventory";
 import {
   applySaleOperation,
@@ -51,6 +51,7 @@ function ProductPhoto({ product }: { product: Product }) {
 
 function Checkout() {
   const { data: all } = useSuspenseQuery(productsQuery);
+  const { data: account } = useSuspenseQuery(accountQueryOptions());
   const qc = useQueryClient();
   const products = all.filter((p) => !p.is_archived);
   const [term, setTerm] = useState("");
@@ -90,12 +91,23 @@ function Checkout() {
           amountReceived: method === "especes" ? receivedN : null,
         });
       pending.current = op;
-      return applySaleOperation(op);
+      if (!account) throw new Error("Compte indisponible. Connectez-vous avant d’encaisser.");
+      return applySaleOperation(op, account.userId);
     },
     onSuccess: (r) => {
-      toast.success(
-        `Vente enregistrée : ${formatXOF(r.total_xof)}${change !== null ? ` · Monnaie à rendre : ${formatXOF(change)}` : ""}`,
-      );
+      if (r.queued) {
+        qc.setQueryData<Product[]>(productsQuery.queryKey, (current) =>
+          current?.map((product) => {
+            const line = cart.find((item) => item.productId === product.id);
+            return line ? { ...product, quantity: Number(product.quantity) - line.quantity } : product;
+          }),
+        );
+        toast.info("Vente enregistrée hors ligne. Elle sera synchronisée au retour du réseau.");
+      } else {
+        toast.success(
+          `Vente enregistrée : ${formatXOF(r.total_xof)}${change !== null ? ` · Monnaie à rendre : ${formatXOF(change)}` : ""}`,
+        );
+      }
       pending.current = null;
       setCart([]);
       setReceived("");

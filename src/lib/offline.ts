@@ -105,7 +105,7 @@ export async function pendingOfflineOperations(userId: string): Promise<OfflineO
     const db = await openDatabase();
     return await new Promise((resolve, reject) => {
       const request = db.transaction(OUTBOX, "readonly").objectStore(OUTBOX).getAll();
-      request.onsuccess = () => resolve((request.result as OfflineOperation[]).filter((item) => item.userId === userId));
+      request.onsuccess = () => resolve((request.result as OfflineOperation[]).filter((item) => item.userId === userId).sort((a, b) => a.createdAt.localeCompare(b.createdAt)));
       request.onerror = () => reject(request.error);
     });
   } catch {

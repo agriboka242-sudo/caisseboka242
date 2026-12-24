@@ -1,7 +1,17 @@
 const CACHE_NAME = "caisseafrica-offline-v1";
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil((async () => {
+    await self.skipWaiting();
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const startPage = new URL("./", self.registration.scope);
+      const response = await fetch(startPage);
+      if (response.ok) await cache.put(startPage, response);
+    } catch {
+      // Keep installation available if the start page cannot be cached yet.
+    }
+  })());
 });
 
 self.addEventListener("activate", (event) => {

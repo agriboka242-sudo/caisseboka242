@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import { enqueueOfflineOperation } from "@/lib/offline";
+import { enqueueOfflineOperation, isOfflineFailure } from "@/lib/offline";
 
 export type Product = Database["public"]["Tables"]["products"]["Row"];
 export type Category = Database["public"]["Tables"]["categories"]["Row"];
@@ -64,7 +64,7 @@ export async function applyStockOperation(op: StockOperation) {
     ...(op.reason ? { p_reason: op.reason } : {}), p_occurred_at: op.occurredAt,
   });
   const result = await Promise.resolve(request).catch((error: unknown) => {
-    if (typeof navigator !== "undefined" && !navigator.onLine) return null;
+    if (isOfflineFailure(error)) return null;
     throw error;
   });
   if (!result) return queue();

@@ -120,7 +120,7 @@ function Checkout() {
     },
     onError: (e) => {
       // A clear refusal from the shop rules ends the attempt; an unknown failure keeps the same sale for a safe retry.
-      if (e.message !== "Vente refusée. Réessayez.") pending.current = null;
+      if (e.message !== "Vente refusée. Réessayez." && navigator.onLine) pending.current = null;
       toast.error(e.message);
     },
     onSettled: () => {

@@ -97,6 +97,7 @@ export async function enqueueOfflineOperation(
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("offline-queue-updated"));
 }
 
 export async function pendingOfflineOperations(userId: string): Promise<OfflineOperation[]> {
@@ -121,4 +122,5 @@ export async function removeOfflineOperation(id: string): Promise<void> {
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("offline-queue-updated"));
 }

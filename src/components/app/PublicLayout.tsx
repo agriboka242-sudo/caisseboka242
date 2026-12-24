@@ -26,7 +26,7 @@ function SessionButton() {
   );
 }
 
-export function PublicLayout({ children }: { children: ReactNode }) {
+export function PublicLayout({ children, showLocation = true }: { children: ReactNode; showLocation?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
@@ -48,7 +48,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             <Link to="/tarifs">Tarifs</Link>
             <Link to="/auth">Connexion</Link>
           </div>
-          <p>© {new Date().getFullYear()} CaisseAfricaPOS · Abidjan, Côte d'Ivoire</p>
+          <p>© {new Date().getFullYear()} CaisseAfricaPOS{showLocation ? " · Abidjan, Côte d'Ivoire" : ""}</p>
         </div>
       </footer>
     </div>

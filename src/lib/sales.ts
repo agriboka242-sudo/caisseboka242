@@ -83,13 +83,19 @@ export async function applySaleOperation(op: SaleOperation, userId: string) {
   };
   if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
 
-  const { data, error } = await supabase.rpc("record_sale", {
+  const request = supabase.rpc("record_sale", {
     p_sale_id: op.saleId,
     p_items: op.lines.map((l) => ({ product_id: l.productId, quantity: l.quantity })),
     p_payment_method: op.paymentMethod,
     ...(op.amountReceived !== null ? { p_amount_received: op.amountReceived } : {}),
     p_sold_at: op.soldAt,
   });
+  const result = await request.catch((error: unknown) => {
+    if (typeof navigator !== "undefined" && !navigator.onLine) return null;
+    throw error;
+  });
+  if (!result) return queue();
+  const { data, error } = result;
   if (error) {
     if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
     throw new Error(saleMessage(error.message));

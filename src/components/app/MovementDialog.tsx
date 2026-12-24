@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { applyStockOperation, formatQty, KIND_LABELS, newStockOperation, previewMovement, unitLabel, type MovementKind, type Product, type StockOperation } from "@/lib/inventory";
+import { applyStockOperation, formatQty, KIND_LABELS, newStockOperation, previewMovement, productsQuery, unitLabel, type MovementKind, type Product, type StockOperation } from "@/lib/inventory";
 
 type ManualKind = Exclude<MovementKind, "initial" | "sale">;
 const HINTS: Record<ManualKind, string> = {
@@ -35,7 +35,17 @@ export function MovementDialog({ products, open, onOpenChange, initialProductId,
       pending.current = op;
       return applyStockOperation(op);
     },
-    onSuccess: (r) => { toast.success(`Mouvement enregistré. Nouveau stock : ${formatQty(r.quantity_after)}`); pending.current = null; setQty(""); setReason(""); onOpenChange(false); },
+    onSuccess: (r) => {
+      if (r.queued && product && after !== null) {
+        qc.setQueryData<Product[]>(productsQuery.queryKey, (current) =>
+          current?.map((item) => item.id === product.id ? { ...item, quantity: after } : item),
+        );
+        toast.info("Mouvement enregistré hors ligne. Il sera synchronisé au retour du réseau.");
+      } else {
+        toast.success(`Mouvement enregistré. Nouveau stock : ${formatQty(r.quantity_after)}`);
+      }
+      pending.current = null; setQty(""); setReason(""); onOpenChange(false);
+    },
     onError: (e) => toast.error(e.message),
     onSettled: () => qc.invalidateQueries({ queryKey: ["inventory"] }),
   });

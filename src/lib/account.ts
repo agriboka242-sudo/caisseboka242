@@ -22,14 +22,15 @@ export const accountQueryOptions = () =>
   queryOptions({
     queryKey: ["account"],
     queryFn: async (): Promise<Account | null> => {
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      if (userError || !userData.user) {
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
         const { data: sessionData } = await supabase.auth.getSession();
         const sessionUser = sessionData.session?.user;
         return sessionUser
           ? await readOfflineSnapshot<Account>(`account:${sessionUser.id}`)
           : null;
       }
+      const { data: userData, error: userError } = await supabase.auth.getUser();
+      if (userError || !userData.user) return null;
       const user = userData.user;
       const [roles, profile, shop] = await Promise.all([
         supabase.from("user_roles").select("role").eq("user_id", user.id),

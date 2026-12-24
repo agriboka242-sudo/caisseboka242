@@ -9,7 +9,9 @@ function config() {
   if (!key || !/^sk_(test|live)_/.test(key)) throw new Error("SasPay n’est pas configuré.");
   return { key, base: key.startsWith("sk_test_") ? "https://sandbox-api.saspay.me/api/v1" : "https://api.saspay.me/api/v1" };
 }
+let retryAfter = 0;
 async function call(path: string, body?: unknown, idempotency?: string) {
+  if (Date.now() < retryAfter) throw new Error("Limite SasPay atteinte. Patientez avant de réessayer.");
   const { key, base } = config();
   const response = await fetch(base + path, {
     method: body ? "POST" : "GET",
@@ -18,6 +20,13 @@ async function call(path: string, body?: unknown, idempotency?: string) {
     redirect: "error",
     signal: AbortSignal.timeout(20000),
   });
+  if (response.status === 429) {
+    const header = response.headers.get("Retry-After");
+    const seconds = header ? Number(header) : NaN;
+    const delay = Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : header && Number.isFinite(Date.parse(header)) ? Math.max(0, Date.parse(header) - Date.now()) : 30000;
+    retryAfter = Date.now() + Math.max(1000, Math.min(delay, 3600000));
+    throw new Error("Limite SasPay atteinte. Patientez avant de réessayer.");
+  }
   if (!response.ok) {
     const messages: Record<number, string> = { 401: "Clé SasPay invalide.", 403: "Accès SasPay refusé.", 404: "Paiement introuvable.", 409: "Conflit de paiement.", 422: "Informations ou réseau refusés par SasPay.", 429: "Trop de demandes. Réessayez plus tard." };
     throw new Error(messages[response.status] ?? "SasPay est momentanément indisponible.");
@@ -104,7 +113,8 @@ export async function webhook(request: Request) {
   try {
     const event = JSON.parse(raw.toString("utf8"));
     if (event.event === "transaction.success" && uuid.test(event.data?.id ?? "")) {
-      const { data } = await db().from("saspay_intents").select("id").eq("provider_id", event.data.id).maybeSingle();
+      const { data, error } = await db().from("saspay_intents").select("id").eq("provider_id", event.data.id).maybeSingle();
+      if (error) return new Response(null, { status: 503 });
       if (data) await verifyIntent(data.id, undefined, event.data.id);
     }
     return new Response(null, { status: 200 });

@@ -55,6 +55,7 @@ export function overStockLine(
 export interface SaleOperation {
   saleId: string;
   lines: CartLine[];
+  unitPrices: Record<string, number>;
   paymentMethod: PaymentMethod;
   amountReceived: number | null;
   soldAt: string;

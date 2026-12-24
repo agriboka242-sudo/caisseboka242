@@ -70,7 +70,7 @@ export async function applyStockOperation(op: StockOperation) {
   if (!result) return queue();
   const { data, error } = result;
   if (error) {
-    if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
+    if (isOfflineFailure(error)) return queue();
     throw new Error(dbMessage(error.message, "Mouvement refusé."));
   }
   return { ...(data as { movement_id: string; quantity_after: number; duplicate: boolean }), queued: false };

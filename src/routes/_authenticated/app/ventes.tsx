@@ -34,10 +34,11 @@ function Sales() {
   const qc = useQueryClient();
   const [toDelete, setToDelete] = useState<Sale | null>(null);
   const [pendingSales, setPendingSales] = useState<OfflineOperation[]>([]);
+  const userId = account?.userId;
   useEffect(() => {
     let active = true;
     const refresh = async () => {
-      const operations = account ? await pendingOfflineOperations(account.userId) : [];
+      const operations = userId ? await pendingOfflineOperations(userId) : [];
       if (active) setPendingSales(operations.filter((operation) => operation.kind === "sale"));
     };
     const onQueueChange = () => { void refresh(); };
@@ -47,7 +48,7 @@ function Sales() {
       active = false;
       window.removeEventListener("offline-queue-updated", onQueueChange);
     };
-  }, [account?.userId]);
+  }, [userId]);
   const remove = useMutation({
     mutationFn: (sale: Sale) => deleteSale(sale.id),
     onSuccess: () => {

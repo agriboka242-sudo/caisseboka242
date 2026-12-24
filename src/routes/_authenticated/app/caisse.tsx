@@ -1,14 +1,14 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { ImageIcon, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EmptyState, PageHeader } from "@/components/app/States";
 import { formatXOF } from "@/lib/account";
-import { formatQty, productsQuery, unitLabel } from "@/lib/inventory";
+import { formatQty, photoUrl, productsQuery, unitLabel, type Product } from "@/lib/inventory";
 import {
   applySaleOperation,
   cartTotal,
@@ -29,6 +29,25 @@ export const Route = createFileRoute("/_authenticated/app/caisse")({
     privatePageHead("Caisse — CaisseAfricaPOS", "Enregistrez une vente et encaissez votre client."),
   component: Checkout,
 });
+
+function ProductPhoto({ product }: { product: Product }) {
+  const { data } = useQuery({
+    queryKey: ["inventory", "photo", product.photo_path],
+    queryFn: () => photoUrl(product.photo_path),
+    enabled: Boolean(product.photo_path),
+    staleTime: 45 * 60 * 1000,
+  });
+
+  return (
+    <div className="mb-3 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-muted">
+      {data ? (
+        <img src={data} alt={product.name} className="size-full object-cover" />
+      ) : (
+        <ImageIcon aria-hidden="true" className="size-8 text-muted-foreground/60" />
+      )}
+    </div>
+  );
+}
 
 function Checkout() {
   const { data: all } = useSuspenseQuery(productsQuery);
@@ -142,6 +161,7 @@ function Checkout() {
                     onClick={() => add(p.id)}
                     className="rounded-xl border bg-card p-4 text-left transition-colors hover:border-success disabled:cursor-not-allowed disabled:opacity-50"
                   >
+                    <ProductPhoto product={p} />
                     <p className="line-clamp-2 font-medium">{p.name}</p>
                     <p className="mt-2 font-bold">{formatXOF(p.sale_price_xof)}</p>
                     <p className="text-xs text-muted-foreground">

@@ -44,9 +44,11 @@ function Sales() {
     const onQueueChange = () => { void refresh(); };
     void refresh();
     window.addEventListener("offline-queue-updated", onQueueChange);
+    window.addEventListener("offline-sync-complete", onQueueChange);
     return () => {
       active = false;
       window.removeEventListener("offline-queue-updated", onQueueChange);
+      window.removeEventListener("offline-sync-complete", onQueueChange);
     };
   }, [userId]);
   const remove = useMutation({

@@ -11,6 +11,25 @@ export async function syncOfflineOperations(userId: string) {
     let error: { message: string } | null = null;
     if (entry.kind === "sale") {
       const op = entry.payload as SaleOperation;
+      const productIds = op.lines.map((line) => line.productId);
+      const currentProducts = await supabase
+        .from("products")
+        .select("id, sale_price_xof, is_archived")
+        .in("id", productIds);
+      if (
+        currentProducts.error ||
+        currentProducts.data.length !== productIds.length ||
+        op.lines.some((line) => {
+          const product = currentProducts.data.find((item) => item.id === line.productId);
+          return !product || product.is_archived || product.sale_price_xof !== op.unitPrices?.[line.productId];
+        })
+      ) {
+        return {
+          synced,
+          pending: operations.length - synced,
+          error: "Prix ou disponibilité modifiés depuis la vente hors ligne. Cette vente doit être vérifiée avant synchronisation.",
+        };
+      }
       const result = await supabase.rpc("record_sale", {
         p_sale_id: op.saleId,
         p_items: op.lines.map((line) => ({ product_id: line.productId, quantity: line.quantity })),

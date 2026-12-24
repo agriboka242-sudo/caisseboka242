@@ -1,0 +1,11 @@
+{
+  "name": "CaisseAfricaPOS",
+  "short_name": "CaisseAfricaPOS",
+  "description": "Caisse et gestion de boutique",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#102a43"
+}

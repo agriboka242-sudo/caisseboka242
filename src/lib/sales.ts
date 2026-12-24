@@ -49,7 +49,7 @@ export function overStockLine(
 }
 
 /**
- * A sale carries its own id, generated where it happens (online or, later, offline).
+ * A sale keeps the same id when it is replayed after an offline period.
  * The server records a given id once, so replaying a queued sale never deducts stock twice.
  */
 export interface SaleOperation {

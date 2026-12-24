@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { SasPayCheckout } from "@/components/app/SasPayCheckout";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, Clock, CreditCard, ShieldCheck, Upload } from "lucide-react";
@@ -142,6 +143,7 @@ function SubscriptionFor({ shop }: { shop: Shop }) {
         </p>
       </div>
 
+      <SasPayCheckout shopId={shop.id} plans={plans} />
       {status === "expired" && (
         <div
           role="status"

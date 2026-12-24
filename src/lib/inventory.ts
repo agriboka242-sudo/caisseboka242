@@ -42,7 +42,7 @@ export function previewMovement(kind: Exclude<MovementKind, "initial">, current:
 export const formatQty = (n: number | string) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 3 }).format(Number(n));
 
 /**
- * A stock operation carries its own id, generated where it happens (online or, later, offline).
+ * A stock operation keeps its id when it is replayed after an offline period.
  * The server applies a given id once, so replaying a queued operation never counts it twice.
  */
 export interface StockOperation { clientOpId: string; productId: string; kind: Exclude<MovementKind, "initial">; quantity: number; reason?: string | undefined; occurredAt: string }

@@ -11,6 +11,15 @@ export async function syncOfflineOperations(userId: string) {
     let error: { message: string } | null = null;
     if (entry.kind === "sale") {
       const op = entry.payload as SaleOperation;
+      const existingSale = await supabase.from("sales").select("id").eq("id", op.saleId).maybeSingle();
+      if (existingSale.error) {
+        return { synced, pending: operations.length - synced, error: "Connexion à Supabase impossible. Les opérations restent en attente." };
+      }
+      if (existingSale.data) {
+        await removeOfflineOperation(entry.id);
+        synced += 1;
+        continue;
+      }
       const productIds = op.lines.map((line) => line.productId);
       const currentProducts = await supabase
         .from("products")

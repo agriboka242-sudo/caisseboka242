@@ -87,6 +87,12 @@ function Checkout() {
         pending.current ??
         newSaleOperation({
           lines: cart,
+          unitPrices: Object.fromEntries(
+            cart.map((line) => [
+              line.productId,
+              products.find((product) => product.id === line.productId)?.sale_price_xof ?? 0,
+            ]),
+          ),
           paymentMethod: method,
           amountReceived: method === "especes" ? receivedN : null,
         });

@@ -90,7 +90,7 @@ export async function applySaleOperation(op: SaleOperation, userId: string) {
     ...(op.amountReceived !== null ? { p_amount_received: op.amountReceived } : {}),
     p_sold_at: op.soldAt,
   });
-  const result = await request.catch((error: unknown) => {
+  const result = await Promise.resolve(request).catch((error: unknown) => {
     if (typeof navigator !== "undefined" && !navigator.onLine) return null;
     throw error;
   });

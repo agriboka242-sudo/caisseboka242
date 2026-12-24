@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { enqueueOfflineOperation } from "@/lib/offline";
 
 export type Product = Database["public"]["Tables"]["products"]["Row"];
 export type Category = Database["public"]["Tables"]["categories"]["Row"];
@@ -49,12 +50,24 @@ export function newStockOperation(input: Omit<StockOperation, "clientOpId" | "oc
   return { ...input, clientOpId: crypto.randomUUID(), occurredAt: new Date().toISOString() };
 }
 export async function applyStockOperation(op: StockOperation) {
+  const { data: sessionData } = await supabase.auth.getSession();
+  const userId = sessionData.session?.user.id;
+  if (!userId) throw new Error("Session indisponible. Reconnectez-vous pour enregistrer ce mouvement.");
+  const queue = async () => {
+    await enqueueOfflineOperation(userId, "stock", op.clientOpId, op);
+    return { movement_id: op.clientOpId, quantity_after: 0, duplicate: false, queued: true };
+  };
+  if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
+
   const { data, error } = await supabase.rpc("record_stock_movement", {
     p_client_op_id: op.clientOpId, p_product_id: op.productId, p_kind: op.kind, p_quantity: op.quantity,
     ...(op.reason ? { p_reason: op.reason } : {}), p_occurred_at: op.occurredAt,
   });
-  if (error) throw new Error(dbMessage(error.message, "Mouvement refusé."));
-  return data as { movement_id: string; quantity_after: number; duplicate: boolean };
+  if (error) {
+    if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
+    throw new Error(dbMessage(error.message, "Mouvement refusé."));
+  }
+  return { ...(data as { movement_id: string; quantity_after: number; duplicate: boolean }), queued: false };
 }
 
 export function dbMessage(message: string, fallback: string): string {

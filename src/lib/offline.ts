@@ -14,6 +14,16 @@ export type OfflineOperation = {
   createdAt: string;
 };
 
+export function isOfflineFailure(error?: unknown): boolean {
+  if (typeof navigator !== "undefined" && !navigator.onLine) return true;
+  const message = error instanceof Error
+    ? error.message
+    : error && typeof error === "object" && "message" in error
+      ? String(error.message)
+      : "";
+  return /failed to fetch|fetch failed|network error|network request failed|load failed/i.test(message);
+}
+
 let database: Promise<IDBDatabase> | null = null;
 const boundClients = new WeakSet<QueryClient>();
 

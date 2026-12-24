@@ -59,10 +59,16 @@ export async function applyStockOperation(op: StockOperation) {
   };
   if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
 
-  const { data, error } = await supabase.rpc("record_stock_movement", {
+  const request = supabase.rpc("record_stock_movement", {
     p_client_op_id: op.clientOpId, p_product_id: op.productId, p_kind: op.kind, p_quantity: op.quantity,
     ...(op.reason ? { p_reason: op.reason } : {}), p_occurred_at: op.occurredAt,
   });
+  const result = await Promise.resolve(request).catch((error: unknown) => {
+    if (typeof navigator !== "undefined" && !navigator.onLine) return null;
+    throw error;
+  });
+  if (!result) return queue();
+  const { data, error } = result;
   if (error) {
     if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
     throw new Error(dbMessage(error.message, "Mouvement refusé."));

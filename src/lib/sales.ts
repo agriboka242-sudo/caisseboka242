@@ -125,7 +125,10 @@ export const salesQuery = queryOptions({
       .select("*, sale_items(*)")
       .order("sold_at", { ascending: false })
       .limit(200);
-    if (error) throw new Error("Impossible de charger les ventes.");
+    if (error) {
+      if (isOfflineFailure(error)) return [];
+      throw new Error("Impossible de charger les ventes.");
+    }
     return data;
   },
 });

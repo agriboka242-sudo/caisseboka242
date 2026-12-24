@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import type { Product } from "@/lib/inventory";
+import { enqueueOfflineOperation } from "@/lib/offline";
 
 export type Sale = Database["public"]["Tables"]["sales"]["Row"];
 export type SaleItem = Database["public"]["Tables"]["sale_items"]["Row"];
@@ -75,7 +76,13 @@ function saleMessage(message: string): string {
   return known.some((k) => message.includes(k)) ? message : "Vente refusée. Réessayez.";
 }
 
-export async function applySaleOperation(op: SaleOperation) {
+export async function applySaleOperation(op: SaleOperation, userId: string) {
+  const queue = async () => {
+    await enqueueOfflineOperation(userId, "sale", op.saleId, op);
+    return { sale_id: op.saleId, total_xof: 0, duplicate: false, queued: true };
+  };
+  if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
+
   const { data, error } = await supabase.rpc("record_sale", {
     p_sale_id: op.saleId,
     p_items: op.lines.map((l) => ({ product_id: l.productId, quantity: l.quantity })),
@@ -83,8 +90,11 @@ export async function applySaleOperation(op: SaleOperation) {
     ...(op.amountReceived !== null ? { p_amount_received: op.amountReceived } : {}),
     p_sold_at: op.soldAt,
   });
-  if (error) throw new Error(saleMessage(error.message));
-  return data as { sale_id: string; total_xof: number; duplicate: boolean };
+  if (error) {
+    if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
+    throw new Error(saleMessage(error.message));
+  }
+  return { ...(data as { sale_id: string; total_xof: number; duplicate: boolean }), queued: false };
 }
 
 export async function deleteSale(saleId: string) {

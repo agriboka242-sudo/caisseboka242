@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import type { Product } from "@/lib/inventory";
-import { enqueueOfflineOperation } from "@/lib/offline";
+import { enqueueOfflineOperation, isOfflineFailure } from "@/lib/offline";
 
 export type Sale = Database["public"]["Tables"]["sales"]["Row"];
 export type SaleItem = Database["public"]["Tables"]["sale_items"]["Row"];
@@ -82,7 +82,7 @@ export async function applySaleOperation(op: SaleOperation, userId: string) {
     await enqueueOfflineOperation(userId, "sale", op.saleId, op);
     return { sale_id: op.saleId, total_xof: 0, duplicate: false, queued: true };
   };
-  if (typeof navigator !== "undefined" && !navigator.onLine) return queue();
+  if (isOfflineFailure(error)) return queue();
 
   const request = supabase.rpc("record_sale", {
     p_sale_id: op.saleId,
@@ -92,7 +92,7 @@ export async function applySaleOperation(op: SaleOperation, userId: string) {
     p_sold_at: op.soldAt,
   });
   const result = await Promise.resolve(request).catch((error: unknown) => {
-    if (typeof navigator !== "undefined" && !navigator.onLine) return null;
+    if (isOfflineFailure(error)) return null;
     throw error;
   });
   if (!result) return queue();
